@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0b">
+  <meta name="description" content="A continuous-scroll presentation of Learning Group 2 team measures of effectiveness.">
+  <title>LG2 | Team Measures in Motion</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #090b0b;
+      --ink-soft: #111414;
+      --paper: #f4f1e8;
+      --paper-dim: #b9b9af;
+      --line: rgba(244, 241, 232, 0.16);
+      --line-strong: rgba(244, 241, 232, 0.34);
+      --sustain: #9ce45a;
+      --sustain-rgb: 156, 228, 90;
+      --improve: #ffe22f;
+      --improve-rgb: 255, 226, 47;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      background: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Aptos", "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .48;
+      background:
+        radial-gradient(36rem 36rem at var(--mx) var(--my), rgba(255, 255, 255, .055), transparent 64%),
+        linear-gradient(90deg, transparent 49.8%, rgba(255, 255, 255, .018) 50%, transparent 50.2%);
+      mix-blend-mode: screen;
+    }
+
+    .grain {
+      position: fixed;
+      inset: -50%;
+      z-index: 21;
+      pointer-events: none;
+      opacity: .055;
+      background-image:
+        repeating-radial-gradient(circle at 17% 32%, transparent 0, #fff .55px, transparent 1px, transparent 3px);
+      background-size: 5px 5px;
+      animation: grain 240ms steps(2) infinite;
+    }
+
+    @keyframes grain {
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(1.2%, -1.5%, 0); }
+      50% { transform: translate3d(-1%, 1.1%, 0); }
+      75% { transform: translate3d(1.4%, .7%, 0); }
+      100% { transform: translate3d(-.7%, -1.2%, 0); }
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      min-height: 74px;
+      padding: 0 3.2vw;
+      color: var(--paper);
+      background: linear-gradient(to bottom, rgba(9, 11, 11, .84), transparent);
+      pointer-events: none;
+    }
+
+    .brand,
+    .chapter {
+      font-size: .69rem;
+      font-weight: 760;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      justify-self: start;
+    }
+
+    .brand::before {
+      content: "";
+      display: inline-block;
+      width: .55rem;
+      height: .55rem;
+      margin-right: .55rem;
+      border-radius: 50%;
+      background: var(--sustain);
+      box-shadow: 0 0 0 5px rgba(var(--sustain-rgb), .12);
+      vertical-align: -.03rem;
+    }
+
+    .chapter {
+      justify-self: center;
+      color: var(--paper-dim);
+      transition: opacity 300ms ease;
+    }
+
+    .top-actions {
+      justify-self: end;
+      display: flex;
+      gap: .55rem;
+      pointer-events: auto;
+    }
+
+    .control {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 2.35rem;
+      padding: 0 .9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .42);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      font-size: .66rem;
+      font-weight: 760;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: border-color 220ms ease, background 220ms ease, transform 220ms ease;
+    }
+
+    .control:hover {
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, .08);
+      transform: translateY(-1px);
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, .07);
+      transform-origin: left;
+    }
+
+    .progress > span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sustain) 0 72%, var(--improve) 72%);
+      transform: scaleX(0);
+      transform-origin: left;
+      will-change: transform;
+    }
+
+    .rail {
+      position: fixed;
+      top: 50%;
+      right: max(1.4rem, 2.6vw);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: .82rem;
+      transform: translateY(-50%);
+    }
+
+    .rail a {
+      position: relative;
+      display: block;
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 50%;
+      background: transparent;
+      transition: transform 220ms ease, background 220ms ease, border-color 220ms ease;
+    }
+
+    .rail a::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 50%;
+      right: 1rem;
+      width: max-content;
+      padding: .35rem .55rem;
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .88);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translate(6px, -50%);
+      pointer-events: none;
+      transition: 180ms ease;
+    }
+
+    .rail a:hover::before,
+    .rail a:focus-visible::before {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
+
+    .rail a.active {
+      border-color: var(--paper);
+      background: var(--paper);
+      transform: scale(1.55);
+    }
+
+    .slide {
+      --accent: var(--paper);
+      --accent-rgb: 244, 241, 232;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(6.5rem, 10vh, 8rem) clamp(2rem, 7vw, 7rem) clamp(4rem, 7vh, 6rem);
+      overflow: hidden;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        var(--ink);
+      background-size: clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(70rem 60rem at 85% 100%, rgba(var(--accent-rgb), .11), transparent 62%),
+        linear-gradient(135deg, rgba(var(--accent-rgb), .035), transparent 42%);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(54vw, 48rem);
+      aspect-ratio: 1;
+      right: -18vw;
+      top: 50%;
+      border: 1px solid rgba(var(--accent-rgb), .2);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 5vw rgba(var(--accent-rgb), .02),
+        0 0 0 10vw rgba(var(--accent-rgb), .018);
+      transform: translateY(-50%);
+    }
+
+    .slide--sustain {
+      --accent: var(--sustain);
+      --accent-rgb: var(--sustain-rgb);
+    }
+
+    .slide--improve {
+      --accent: var(--improve);
+      --accent-rgb: var(--improve-rgb);
+    }
+
+    .slide__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--paper-dim);
+      font-size: .7rem;
+      font-weight: 760;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .slide__eyebrow::before {
+      content: "";
+      width: 2.4rem;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      width: max-content;
+      min-height: 2rem;
+      padding: 0 .82rem;
+      border: 1px solid rgba(var(--accent-rgb), .42);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), .1);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+      font-size: .66rem;
+      font-weight: 820;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .status::before {
+      content: "";
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .13);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 900ms var(--ease),
+        transform 900ms var(--ease);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .is-visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      grid-template-rows: auto 1fr auto;
+      align-items: stretch;
+      background:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        radial-gradient(70rem 45rem at 72% 55%, rgba(var(--sustain-rgb), .13), transparent 56%),
+        var(--ink);
+      background-size: clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), auto, auto;
+    }
+
+    .hero::after {
+      width: min(64vw, 58rem);
+      right: -11vw;
+      border-color: rgba(var(--sustain-rgb), .21);
+      box-shadow:
+        0 0 0 5vw rgba(var(--sustain-rgb), .02),
+        0 0 0 10vw rgba(var(--sustain-rgb), .018),
+        0 0 0 15vw rgba(var(--sustain-rgb), .012);
+    }
+
+    .hero__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 4rem;
+    }
+
+    .hero__main {
+      align-self: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(15rem, .6fr);
+      align-items: end;
+      gap: clamp(2rem, 6vw, 7rem);
+      padding: 3vh 4rem 3vh 0;
+    }
+
+    .hero h1 {
+      max-width: 9ch;
+      margin: 0;
+      font-size: clamp(4.5rem, 11.5vw, 11.8rem);
+      font-weight: 820;
+      letter-spacing: -.075em;
+      line-height: .78;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--sustain);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .92em;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -.09em;
+      transform: translateX(.08em);
+    }
+
+    .hero__aside {
+      padding: 1.4rem 0 1rem 1.4rem;
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .hero__aside p {
+      max-width: 27rem;
+      margin: 1.25rem 0 2.4rem;
+      color: var(--paper-dim);
+      font-size: clamp(1rem, 1.35vw, 1.28rem);
+      line-height: 1.55;
+    }
+
+    .average {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: 1rem;
+    }
+
+    .average strong {
+      color: var(--sustain);
+      font-size: clamp(3.6rem, 7vw, 6.4rem);
+      font-weight: 780;
+      letter-spacing: -.08em;
+      line-height: .8;
+    }
+
+    .average span {
+      padding-bottom: .2rem;
+      color: var(--paper-dim);
+      font-size: .64rem;
+      font-weight: 760;
+      letter-spacing: .14em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .hero__footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-right: 4rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+    }
+
+    .legend__item {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem .72rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      color: var(--paper-dim);
+      background: rgba(255, 255, 255, .025);
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .legend__item i {
+      width: .6rem;
+      height: .6rem;
+      border-radius: 2px;
+      background: var(--key);
+      box-shadow: 0 0 1rem var(--key);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: .9rem;
+      color: var(--paper-dim);
+      font-size: .63rem;
+      font-weight: 740;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue i {
+      position: relative;
+      display: inline-grid;
+      place-items: start center;
+      width: 1.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 99px;
+    }
+
+    .scroll-cue i::after {
+      content: "";
+      width: 2px;
+      height: .6rem;
+      margin-top: .45rem;
+      background: var(--paper);
+      animation: scroll-cue 1.8s var(--ease) infinite;
+    }
+
+    @keyframes scroll-cue {
+      0% { opacity: 0; transform: translateY(0); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(.85rem); }
+    }
+
+    .measure {
+      grid-template-rows: auto 1fr;
+    }
+
+    .measure__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-right: 4rem;
+    }
+
+    .measure__body {
+      align-self: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(19rem, .8fr);
+      align-items: center;
+      gap: clamp(3rem, 7vw, 8.5rem);
+      padding: 3vh 4rem 0 0;
+    }
+
+    .measure__number {
+      display: block;
+      margin-bottom: clamp(1rem, 2.5vh, 2rem);
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.3rem, 6vw, 6.3rem);
+      font-style: italic;
+      line-height: .8;
+      text-shadow: 0 0 2.5rem rgba(var(--accent-rgb), .18);
+    }
+
+    .measure h2 {
+      max-width: 14ch;
+      margin: 0;
+      font-size: clamp(2.65rem, 5.5vw, 6.25rem);
+      font-weight: 730;
+      letter-spacing: -.055em;
+      line-height: .94;
+    }
+
+    .measure h2 em {
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .competencies {
+      display: block;
+      max-width: 48rem;
+      margin-top: clamp(1.6rem, 3vh, 2.7rem);
+      overflow: hidden;
+      border: 1px solid rgba(var(--accent-rgb), .3);
+      border-radius: .65rem;
+      background: rgba(var(--accent-rgb), .055);
+      box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .18);
+    }
+
+    .lrm-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .82rem 1.05rem;
+      border-bottom: 1px solid rgba(var(--accent-rgb), .24);
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 820;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .lrm-heading small {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.5rem;
+      min-height: 1.35rem;
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--accent);
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+
+    .lrm-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--lrm-columns, 1), minmax(0, 1fr));
+    }
+
+    .competency {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: .38rem;
+      padding: 1.08rem 1.05rem 1.15rem;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .36);
+      font-size: .98rem;
+    }
+
+    .competency + .competency {
+      border-left: 1px solid rgba(var(--accent-rgb), .2);
+    }
+
+    .competency b {
+      color: var(--paper);
+      font-size: 1.24rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .lrm-detail {
+      color: var(--paper-dim);
+      font-size: 1rem;
+      line-height: 1.42;
+    }
+
+    .lrm-detail em {
+      color: var(--paper);
+      font-style: normal;
+    }
+
+    .score-panel {
+      position: relative;
+      display: grid;
+      gap: 1rem;
+      padding-left: clamp(1.5rem, 3vw, 3rem);
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .score {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: 1rem;
+      padding-bottom: 1.45rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .score__value {
+      color: var(--accent);
+      font-size: clamp(5.2rem, 9vw, 9rem);
+      font-weight: 800;
+      letter-spacing: -.1em;
+      line-height: .72;
+    }
+
+    .score__meta {
+      padding-bottom: .2rem;
+    }
+
+    .score__meta strong,
+    .score__meta span {
+      display: block;
+    }
+
+    .score__meta strong {
+      color: var(--paper);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .score__meta span {
+      margin-top: .35rem;
+      color: var(--paper-dim);
+      font-size: .7rem;
+    }
+
+    .score__track {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .32rem;
+      margin-top: .65rem;
+    }
+
+    .score__track i {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .13);
+    }
+
+    .score__track i.on {
+      background: var(--accent);
+      box-shadow: 0 0 .8rem rgba(var(--accent-rgb), .38);
+    }
+
+    .strategy {
+      padding: 1.45rem 0 .2rem;
+    }
+
+    .strategy__label {
+      display: block;
+      margin-bottom: .95rem;
+      color: var(--accent);
+      font-size: .68rem;
+      font-weight: 820;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .strategy p {
+      max-width: 31rem;
+      margin: 0;
+      color: var(--paper);
+      font-size: clamp(1.25rem, 2vw, 1.85rem);
+      font-weight: 480;
+      letter-spacing: -.02em;
+      line-height: 1.28;
+    }
+
+    .strategy__beats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .48rem;
+      margin-top: 1.35rem;
+    }
+
+    .strategy__beats span {
+      padding: .62rem .82rem;
+      border: 1px solid rgba(var(--accent-rgb), .28);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), .07);
+      font-size: clamp(.76rem, .82vw, .9rem);
+      font-weight: 760;
+      letter-spacing: .07em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .summary {
+      --accent: var(--paper);
+      --accent-rgb: 244, 241, 232;
+      grid-template-rows: auto 1fr auto;
+      background:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        radial-gradient(50rem 40rem at 20% 85%, rgba(var(--sustain-rgb), .11), transparent 65%),
+        radial-gradient(42rem 36rem at 80% 16%, rgba(var(--improve-rgb), .08), transparent 66%),
+        var(--ink);
+      background-size: clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), auto, auto, auto;
+    }
+
+    .summary__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 4rem;
+    }
+
+    .summary__main {
+      align-self: center;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(22rem, 1.08fr);
+      align-items: end;
+      gap: clamp(3rem, 7vw, 8rem);
+      padding: 2vh 4rem 1vh 0;
+    }
+
+    .summary h2 {
+      max-width: 10ch;
+      margin: 0;
+      font-size: clamp(3.4rem, 7.4vw, 8.2rem);
+      font-weight: 780;
+      letter-spacing: -.07em;
+      line-height: .86;
+      text-transform: uppercase;
+    }
+
+    .summary h2 em {
+      color: var(--sustain);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .summary__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: var(--line);
+    }
+
+    .summary-card {
+      position: relative;
+      min-height: 12rem;
+      padding: 1.3rem;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .9);
+      text-decoration: none;
+      transition: background 260ms ease;
+    }
+
+    .summary-card:hover {
+      background: rgba(var(--card-rgb), .11);
+    }
+
+    .summary-card--sustain {
+      --card: var(--sustain);
+      --card-rgb: var(--sustain-rgb);
+    }
+
+    .summary-card--improve {
+      --card: var(--improve);
+      --card-rgb: var(--improve-rgb);
+    }
+
+    .summary-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--card);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-top: 3rem;
+      font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+      letter-spacing: -.025em;
+      line-height: 1.1;
+    }
+
+    .summary-card small {
+      display: block;
+      margin-top: .6rem;
+      color: var(--paper-dim);
+      line-height: 1.4;
+    }
+
+    .summary__footer {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 2rem;
+      padding-right: 4rem;
+      color: var(--paper-dim);
+      font-size: .66rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .summary__footer::before {
+      content: "";
+      height: 1px;
+      background: var(--line);
+    }
+
+    .metric-pair {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .metric-pair b {
+      color: var(--paper);
+      font-size: 1rem;
+    }
+
+    .metric-pair--sustain b {
+      color: var(--sustain);
+    }
+
+    .metric-pair--improve b {
+      color: var(--improve);
+    }
+
+    .screen-reader {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        min-height: 64px;
+        grid-template-columns: 1fr auto;
+        padding: 0 1.25rem;
+      }
+
+      .chapter,
+      .control__label {
+        display: none;
+      }
+
+      .control {
+        width: 2.35rem;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .rail {
+        right: .7rem;
+      }
+
+      .slide {
+        padding: 5.5rem 2.2rem 3rem 1.4rem;
+      }
+
+      .hero__header,
+      .measure__header,
+      .summary__top {
+        padding-right: 1rem;
+      }
+
+      .hero__main,
+      .measure__body,
+      .summary__main {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 2rem;
+        padding-right: 1rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(4rem, 18vw, 8rem);
+      }
+
+      .hero__aside {
+        max-width: 36rem;
+      }
+
+      .hero__aside p {
+        margin: .9rem 0 1.3rem;
+      }
+
+      .hero__footer {
+        padding-right: 1rem;
+      }
+
+      .scroll-cue span {
+        display: none;
+      }
+
+      .measure__body {
+        align-self: center;
+      }
+
+      .measure h2 {
+        font-size: clamp(2.5rem, 9vw, 4.8rem);
+      }
+
+      .score-panel {
+        grid-template-columns: .75fr 1.25fr;
+        gap: 1.3rem;
+        padding: 1.4rem 0 0;
+        border-top: 1px solid var(--line-strong);
+        border-left: 0;
+      }
+
+      .score {
+        padding: 0 1.2rem 0 0;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+      }
+
+      .strategy {
+        padding: 0;
+      }
+
+      .strategy p {
+        font-size: clamp(1.08rem, 3.2vw, 1.45rem);
+      }
+
+      .summary__main {
+        align-self: center;
+      }
+
+      .summary h2 {
+        font-size: clamp(3.2rem, 12vw, 6.5rem);
+      }
+
+      .summary__grid {
+        max-width: 42rem;
+      }
+
+      .summary__footer {
+        padding-right: 1rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      html {
+        scroll-snap-type: y proximity;
+      }
+
+      .slide {
+        min-height: 100svh;
+      }
+
+      .rail {
+        display: none;
+      }
+
+      .brand {
+        font-size: .62rem;
+      }
+
+      .hero {
+        min-height: 100svh;
+      }
+
+      .hero__main {
+        padding-top: 1rem;
+      }
+
+      .hero__footer {
+        align-items: center;
+      }
+
+      .legend {
+        gap: .35rem;
+      }
+
+      .legend__item {
+        font-size: .56rem;
+      }
+
+      .measure__header .slide__eyebrow {
+        display: none;
+      }
+
+      .measure__body {
+        gap: 1.5rem;
+      }
+
+      .measure__number {
+        margin-bottom: .8rem;
+        font-size: 3rem;
+      }
+
+      .measure h2 {
+        font-size: clamp(2.1rem, 10.8vw, 3.5rem);
+      }
+
+      .competencies {
+        margin-top: 1.25rem;
+      }
+
+      .lrm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .competency + .competency {
+        border-top: 1px solid rgba(var(--accent-rgb), .2);
+        border-left: 0;
+      }
+
+      .score-panel {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .score {
+        padding: 0 0 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .score__value {
+        font-size: 5.2rem;
+      }
+
+      .strategy__beats {
+        margin-top: .9rem;
+      }
+
+      .summary__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .summary-card {
+        min-height: 9rem;
+        padding: .9rem;
+      }
+
+      .summary-card strong {
+        margin-top: 1.7rem;
+        font-size: 1rem;
+      }
+
+      .summary-card small {
+        display: none;
+      }
+
+      .summary__footer {
+        grid-template-columns: 1fr 1fr;
+        gap: .8rem;
+      }
+
+      .summary__footer::before {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      .topbar,
+      .progress,
+      .rail,
+      .ambient,
+      .grain,
+      .scroll-cue {
+        display: none !important;
+      }
+
+      .slide {
+        min-height: 100vh;
+        break-after: page;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">Learning Group 2</div>
+    <div class="chapter" id="chapterLabel" aria-live="polite">Team Measures</div>
+    <div class="top-actions">
+      <button class="control" id="printButton" type="button" aria-label="Print or save this presentation as a PDF">
+        <span aria-hidden="true">↗</span><span class="control__label">Export</span>
+      </button>
+      <button class="control" id="fullscreenButton" type="button" aria-label="Enter fullscreen presentation mode">
+        <span aria-hidden="true">⛶</span><span class="control__label">Present</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Presentation sections">
+    <a href="#opening" class="active" data-label="Opening"><span class="screen-reader">Opening</span></a>
+    <a href="#measure-3" data-label="Measure 03"><span class="screen-reader">Measure 3</span></a>
+    <a href="#measure-5" data-label="Measure 05"><span class="screen-reader">Measure 5</span></a>
+    <a href="#measure-10" data-label="Measure 10"><span class="screen-reader">Measure 10</span></a>
+    <a href="#measure-11" data-label="Measure 11"><span class="screen-reader">Measure 11</span></a>
+    <a href="#summary" data-label="The Readout"><span class="screen-reader">Summary</span></a>
+  </nav>
+
+  <main>
+    <section class="slide hero is-visible" id="opening" data-chapter="Team Measures">
+      <div class="hero__header reveal">
+        <div class="slide__eyebrow">Assessment · 1 low to 5 high</div>
+        <div class="status">3 strengths to sustain</div>
+      </div>
+
+      <div class="hero__main">
+        <h1 class="reveal" style="--delay: 90ms">Team <span>in</span> motion.</h1>
+        <div class="hero__aside reveal" style="--delay: 180ms">
+          <div class="slide__eyebrow">Measures of effectiveness</div>
+          <p>Four signals show a team built on trust, adaptability, and cross-boundary action. One clear opportunity remains: sharpen how we communicate.</p>
+          <div class="average">
+            <strong>4.25</strong>
+            <span>Average<br>team score</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__footer reveal" style="--delay: 270ms">
+        <div class="legend" aria-label="Color key">
+          <span class="legend__item" style="--key: var(--sustain)"><i aria-hidden="true"></i>Sustain · Strength</span>
+          <span class="legend__item" style="--key: var(--improve)"><i aria-hidden="true"></i>Improve · Opportunity</span>
+        </div>
+        <div class="scroll-cue"><span>Scroll to explore</span><i aria-hidden="true"></i></div>
+      </div>
+    </section>
+
+    <section class="slide measure slide--sustain" id="measure-3" data-chapter="Measure 03 · Sustain">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Sustain</div>
+      </div>
+
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">03</span>
+          <h2 class="reveal" style="--delay: 120ms">Make decisions and act <em>across boundaries,</em> even amid uncertainty.</h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 1" aria-label="Leadership Requirements Model attribute: Intellect">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Intellect</b>
+                <span class="lrm-detail">Judgment, interpersonal tact, mental agility</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">4</span>
+            <span class="score__meta"><strong>Strong signal</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 4 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The sustain move</span>
+            <p>Keep encouraging team members to think outside the box, anticipate how others may think, act, and feel, and provide truthful feedback and support for innovative ideas.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Think outside the box</span><span>Anticipate others</span><span>Truthful feedback</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide measure slide--improve" id="measure-5" data-chapter="Measure 05 · Improve">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Improve</div>
+      </div>
+
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">05</span>
+          <h2 class="reveal" style="--delay: 120ms">Share work freely. Not everything needs to go <em>through the boss.</em></h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 1" aria-label="Leadership Requirements Model competency: Leads">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Leads</b>
+                <span class="lrm-detail">Communicates</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">3</span>
+            <span class="score__meta"><strong>Focus area</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 3 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The improvement move</span>
+            <p>Use clearer communication within the team to manage our release time for completing group assignments.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Clearer communication</span><span>Manage release time</span><span>Complete assignments</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide measure slide--sustain" id="measure-10" data-chapter="Measure 10 · Sustain">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Sustain</div>
+      </div>
+
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">10</span>
+          <h2 class="reveal" style="--delay: 120ms">Feel safe sharing ideas and collaborating. <em>Sharing, sharing, sharing.</em></h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 2" aria-label="Leadership Requirements Model competencies: Leads and Develop">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Leads</b>
+                <span class="lrm-detail">Builds trust</span>
+              </div>
+              <div class="competency">
+                <b>Develop</b>
+                <span class="lrm-detail">Creates a positive environment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">5</span>
+            <span class="score__meta"><strong>Standout strength</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 5 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The sustain move</span>
+            <p>Keep building trust by communicating openly, listening actively, and following through on assigned responsibilities. Maintain the established guidelines that created an environment of trust and sharing, and share experiences or insight when teammates face workplace challenges.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Communicate openly</span><span>Listen actively</span><span>Follow through</span><span>Share insight</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide measure slide--sustain" id="measure-11" data-chapter="Measure 11 · Sustain">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Sustain</div>
+      </div>
+
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">11</span>
+          <h2 class="reveal" style="--delay: 120ms">Spot collaboration barriers early, then find <em>effective workarounds.</em></h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 2" aria-label="Leadership Requirements Model attribute and competency: Intellect and Achieve">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Intellect</b>
+                <span class="lrm-detail">Mental agility</span>
+              </div>
+              <div class="competency">
+                <b>Achieve</b>
+                <span class="lrm-detail">Gets results, executes, adapts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">5</span>
+            <span class="score__meta"><strong>Standout strength</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 5 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The sustain move</span>
+            <p>Continue using our MS Teams group chat every day so all teammates stay well informed. Email each other documents, and keep the SharePoint available so teammates on different networks can access materials.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Teams every day</span><span>Email documents</span><span>SharePoint access</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide summary" id="summary" data-chapter="The Readout">
+      <div class="summary__top reveal">
+        <div class="slide__eyebrow">The readout</div>
+        <div class="status">Forward</div>
+      </div>
+
+      <div class="summary__main">
+        <h2 class="reveal" style="--delay: 80ms">Strong team. <em>Clear</em> next move.</h2>
+        <div class="summary__grid reveal" style="--delay: 170ms" aria-label="Summary of all measures">
+          <a class="summary-card summary-card--sustain" href="#measure-3">
+            <span class="summary-card__top"><span>03 · Sustain</span><span>4/5</span></span>
+            <strong>Act across boundaries</strong>
+            <small>Judgment, tact, and mental agility under uncertainty.</small>
+          </a>
+          <a class="summary-card summary-card--improve" href="#measure-5">
+            <span class="summary-card__top"><span>05 · Improve</span><span>3/5</span></span>
+            <strong>Clarify communication</strong>
+            <small>Build a rhythm that turns limited time into progress.</small>
+          </a>
+          <a class="summary-card summary-card--sustain" href="#measure-10">
+            <span class="summary-card__top"><span>10 · Sustain</span><span>5/5</span></span>
+            <strong>Protect the trust loop</strong>
+            <small>Open communication, active listening, and follow-through.</small>
+          </a>
+          <a class="summary-card summary-card--sustain" href="#measure-11">
+            <span class="summary-card__top"><span>11 · Sustain</span><span>5/5</span></span>
+            <strong>Keep barriers moving</strong>
+            <small>Daily connection and shared access enable adaptation.</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="summary__footer reveal" style="--delay: 260ms">
+        <span class="metric-pair metric-pair--sustain"><b>75%</b> sustain</span>
+        <span class="metric-pair metric-pair--improve"><b>25%</b> improve</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const dots = [...document.querySelectorAll(".rail a")];
+      const chapterLabel = document.getElementById("chapterLabel");
+      const progressBar = document.getElementById("progressBar");
+      const fullscreenButton = document.getElementById("fullscreenButton");
+      const printButton = document.getElementById("printButton");
+      let activeIndex = 0;
+      let ticking = false;
+
+      const setActive = (index) => {
+        activeIndex = index;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+        chapterLabel.textContent = slides[index].dataset.chapter || "Team Measures";
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            const index = slides.indexOf(entry.target);
+            if (entry.intersectionRatio >= 0.55) setActive(index);
+          }
+        });
+      }, { threshold: [0.18, 0.55, 0.82] });
+
+      slides.forEach((slide) => observer.observe(slide));
+
+      const updateProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+        progressBar.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
+        ticking = false;
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(updateProgress);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener("pointermove", (event) => {
+        document.documentElement.style.setProperty("--mx", `${event.clientX}px`);
+        document.documentElement.style.setProperty("--my", `${event.clientY}px`);
+      }, { passive: true });
+
+      window.addEventListener("keydown", (event) => {
+        const nextKeys = ["ArrowDown", "PageDown"];
+        const prevKeys = ["ArrowUp", "PageUp"];
+        const isSpace = event.code === "Space" && !event.shiftKey;
+        const isShiftSpace = event.code === "Space" && event.shiftKey;
+        let target = null;
+
+        if (nextKeys.includes(event.key) || isSpace) target = Math.min(slides.length - 1, activeIndex + 1);
+        if (prevKeys.includes(event.key) || isShiftSpace) target = Math.max(0, activeIndex - 1);
+        if (event.key === "Home") target = 0;
+        if (event.key === "End") target = slides.length - 1;
+
+        if (target !== null) {
+          event.preventDefault();
+          slides[target].scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      fullscreenButton.addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+            fullscreenButton.setAttribute("aria-label", "Exit fullscreen presentation mode");
+          } else {
+            await document.exitFullscreen();
+            fullscreenButton.setAttribute("aria-label", "Enter fullscreen presentation mode");
+          }
+        } catch (_) {
+          // Fullscreen can be restricted by some embedded viewers; the presentation remains usable.
+        }
+      });
+
+      printButton.addEventListener("click", () => window.print());
+
+      updateProgress();
+      setActive(0);
+    })();
+  </script>
+</body>
+</html>
