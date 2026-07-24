@@ -2,2117 +2,1740 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A cinematic scrolling presentation answering seven leadership questions through six influential lives.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="The Anatomy of Influence | Week 2 Leadership Analysis">
-  <meta property="og:description" content="A cinematic scrolling presentation answering seven leadership questions through six influential lives.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/anatomy-of-influence-social-preview.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/anatomy-of-influence-social-preview.png">
-  <title>The Anatomy of Influence | Week 2 Leadership Analysis</title>
-  <style>:root {
-  --ink: #020813;
-  --navy: #071426;
-  --panel: #0a1a32;
-  --cyan: #3cf2ff;
-  --violet: #8b5cf6;
-  --frost: #edfeff;
-  --mist: #9db4c7;
-  --line: rgba(139, 196, 222, 0.22);
-  --display: "Arial Narrow", "Aptos Narrow", Impact, sans-serif;
-  --body: Inter, Aptos, "Segoe UI", Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--ink);
-  color: var(--frost);
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-  scrollbar-color: var(--cyan) #06101e;
-  scrollbar-width: thin;
-}
-
-body {
-  margin: 0;
-  background: var(--ink);
-  color: var(--frost);
-  font-family: var(--body);
-  overflow-x: hidden;
-}
-
-button,
-a {
-  font: inherit;
-}
-
-button {
-  color: inherit;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 4px;
-}
-
-::selection {
-  background: var(--cyan);
-  color: var(--ink);
-}
-
-.orbital-site {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(circle at 76% 20%, rgba(61, 86, 178, 0.13), transparent 28rem),
-    radial-gradient(circle at 17% 80%, rgba(0, 211, 224, 0.07), transparent 30rem),
-    var(--ink);
-}
-
-.orbital-site::before {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  content: "";
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(99, 167, 190, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 167, 190, 0.06) 1px, transparent 1px),
-    radial-gradient(circle, rgba(237, 254, 255, 0.34) 0.7px, transparent 0.8px);
-  background-size: 80px 80px, 80px 80px, 137px 137px;
-  mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, 0.35));
-}
-
-.orbital-site::after {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  content: "";
-  pointer-events: none;
-  opacity: 0.18;
-  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.035) 4px);
-  mix-blend-mode: soft-light;
-}
-
-.skip-link {
-  position: fixed;
-  z-index: 100;
-  top: 1rem;
-  left: 1rem;
-  transform: translateY(-180%);
-  padding: 0.75rem 1rem;
-  background: var(--cyan);
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 800;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-.hud {
-  position: fixed;
-  z-index: 30;
-  top: 0;
-  left: 3.2vw;
-  right: 3.2vw;
-  height: 88px;
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  align-items: center;
-  gap: 1.2rem;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(to bottom, rgba(2, 8, 19, 0.98), rgba(2, 8, 19, 0.76), transparent);
-  backdrop-filter: blur(12px);
-}
-
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--cyan);
-  background: rgba(60, 242, 255, 0.06);
-  color: var(--cyan);
-  cursor: pointer;
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-
-.hud-title,
-.hud-nav button,
-.hud-count,
-.chapter-readout,
-.section-kicker,
-.section-number,
-.eyebrow,
-.keyword-row,
-.slide-footer,
-.archive-label {
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.hud-title {
-  color: #dceaf1;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.hud-nav {
-  display: flex;
-  align-items: center;
-  gap: 1.8rem;
-}
-
-.hud-nav button {
-  border: 0;
-  padding: 0.6rem 0;
-  background: transparent;
-  color: #b7cad6;
-  cursor: pointer;
-  font-size: 0.78rem;
-  font-weight: 700;
-  transition: color 180ms ease;
-}
-
-.hud-nav button:hover {
-  color: var(--cyan);
-}
-
-.hud-count {
-  display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  min-width: 75px;
-  justify-content: flex-end;
-  font-family: var(--display);
-}
-
-.hud-count strong {
-  font-size: 1.55rem;
-}
-
-.hud-count span {
-  color: #a9bfcc;
-  font-size: 0.82rem;
-}
-
-.menu-toggle {
-  display: none;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  background: transparent;
-}
-
-.menu-toggle span {
-  display: block;
-  width: 16px;
-  height: 1px;
-  margin: 4px auto;
-  background: var(--cyan);
-}
-
-.progress-rail {
-  position: fixed;
-  z-index: 25;
-  top: 130px;
-  bottom: 120px;
-  left: 3.2vw;
-  width: 20px;
-  display: flex;
-  justify-content: center;
-}
-
-.rail-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  color: #9fb6c5;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.rail-track {
-  position: absolute;
-  top: 190px;
-  bottom: 0;
-  left: 13px;
-  width: 1px;
-  background: rgba(140, 187, 207, 0.22);
-}
-
-.rail-fill {
-  width: 1px;
-  background: linear-gradient(var(--cyan), var(--violet));
-  box-shadow: 0 0 12px var(--cyan);
-  transition: height 400ms ease;
-}
-
-.rail-dot {
-  position: absolute;
-  left: 9px;
-  width: 9px;
-  height: 9px;
-  margin-top: 186px;
-  border: 1px solid var(--cyan);
-  background: var(--ink);
-  transform: rotate(45deg) translate(-50%, -50%);
-  box-shadow: 0 0 14px rgba(60, 242, 255, 0.75);
-  transition: top 400ms ease;
-}
-
-.chapter-readout {
-  position: fixed;
-  z-index: 25;
-  right: 1.3vw;
-  top: 132px;
-  color: #9fb6c5;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  writing-mode: vertical-rl;
-}
-
-.slide {
-  position: relative;
-  min-height: 100svh;
-  padding: 8.6rem 6vw 6.5rem 8vw;
-  display: grid;
-  align-items: center;
-  overflow: hidden;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  border-bottom: 1px solid rgba(113, 163, 184, 0.14);
-}
-
-.slide::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  opacity: 0.9;
-  background:
-    radial-gradient(circle at 72% 34%, rgba(64, 88, 187, 0.08), transparent 30rem),
-    linear-gradient(118deg, rgba(4, 16, 30, 0.22), transparent 55%);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 800ms cubic-bezier(0.2, 0.75, 0.2, 1), transform 800ms cubic-bezier(0.2, 0.75, 0.2, 1);
-}
-
-.slide.is-visible .reveal {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.delay-1 {
-  transition-delay: 120ms;
-}
-
-.delay-2 {
-  transition-delay: 240ms;
-}
-
-.section-kicker,
-.section-number,
-.eyebrow {
-  color: #b9ccd7;
-  font-size: clamp(0.72rem, 0.85vw, 0.9rem);
-  font-weight: 700;
-}
-
-.section-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.section-kicker span {
-  width: 38px;
-  height: 1px;
-  background: var(--cyan);
-  box-shadow: 0 0 10px rgba(60, 242, 255, 0.6);
-}
-
-.section-number {
-  margin-bottom: clamp(1.6rem, 3vw, 3rem);
-  color: #819baa;
-}
-
-.eyebrow {
-  margin: 0 0 1.2rem;
-  color: var(--cyan);
-}
-
-h1,
-h2,
-h3,
-p,
-blockquote,
-figure {
-  margin-top: 0;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--display);
-  text-transform: uppercase;
-}
-
-h2 {
-  margin-bottom: 1.5rem;
-  font-size: clamp(3.2rem, 6.8vw, 7.2rem);
-  font-weight: 800;
-  line-height: 0.84;
-  letter-spacing: -0.045em;
-}
-
-h2 em {
-  color: transparent;
-  font-style: normal;
-  -webkit-text-stroke: 1px rgba(171, 219, 233, 0.7);
-}
-
-.hero-slide {
-  grid-template-columns: minmax(0, 1.03fr) minmax(390px, 0.97fr);
-  gap: clamp(2rem, 5vw, 7rem);
-  padding-bottom: 12rem;
-}
-
-.hero-copy {
-  align-self: center;
-  max-width: 840px;
-}
-
-.hero-copy h1 {
-  margin: 2rem 0 1.5rem;
-  font-size: clamp(4.4rem, 7.6vw, 8.4rem);
-  font-weight: 800;
-  line-height: 0.72;
-  letter-spacing: -0.055em;
-}
-
-.hero-copy h1 span,
-.hero-copy h1 em {
-  display: block;
-}
-
-.hero-copy h1 em {
-  color: transparent;
-  font-style: normal;
-  -webkit-text-stroke: 1px rgba(171, 219, 233, 0.62);
-}
-
-.hero-subtitle {
-  margin-bottom: 1.7rem;
-  color: #b4c7d3;
-  font-size: clamp(1rem, 1.35vw, 1.35rem);
-  line-height: 1.55;
-}
-
-.hero-subtitle strong {
-  color: var(--frost);
-}
-
-.keyword-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.keyword-row span {
-  position: relative;
-  padding: 0.72rem 0.95rem 0.68rem 1.55rem;
-  border: 1px solid rgba(117, 168, 190, 0.42);
-  background: rgba(9, 27, 49, 0.58);
-  color: #e0f0f5;
-  font-size: 0.74rem;
-  font-weight: 700;
-}
-
-.keyword-row span::before {
-  position: absolute;
-  left: 0.78rem;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  content: "";
-  background: var(--cyan);
-  transform: translateY(-50%) rotate(45deg);
-  box-shadow: 0 0 8px var(--cyan);
-}
-
-.hero-copy blockquote {
-  margin: clamp(2.5rem, 5vh, 5rem) 0 0;
-  padding-left: 1.4rem;
-  border-left: 3px solid;
-  border-image: linear-gradient(var(--cyan), var(--violet)) 1;
-  color: #e8f9fc;
-  font-size: clamp(1.15rem, 1.55vw, 1.65rem);
-  font-style: italic;
-}
-
-.hero-copy blockquote small {
-  display: block;
-  margin-bottom: 0.55rem;
-  color: #a7bdc9;
-  font-size: 0.7rem;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.hero-portrait,
-.leader-portrait {
-  position: relative;
-  width: min(100%, 650px);
-  justify-self: end;
-  align-self: center;
-  aspect-ratio: 0.82;
-  margin: 0;
-  border: 1px solid rgba(119, 182, 206, 0.32);
-  background: var(--navy);
-  clip-path: polygon(12% 0, 100% 0, 100% 92%, 92% 100%, 0 100%, 0 11%);
-}
-
-.hero-portrait::before,
-.leader-portrait::before {
-  position: absolute;
-  inset: 5%;
-  z-index: 2;
-  content: "";
-  pointer-events: none;
-  border: 1px solid rgba(60, 242, 255, 0.2);
-  clip-path: inherit;
-}
-
-.hero-portrait::after,
-.leader-portrait::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  content: "";
-  pointer-events: none;
-  background:
-    linear-gradient(to top, #020813 0, rgba(2, 8, 19, 0.38) 34%, transparent 62%),
-    linear-gradient(110deg, rgba(15, 49, 75, 0.45), transparent 38%, rgba(87, 65, 178, 0.14));
-}
-
-.hero-portrait img,
-.leader-portrait img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: 50% 24%;
-  filter: grayscale(1) contrast(1.06) brightness(0.84) sepia(0.08) hue-rotate(150deg);
-}
-
-.hero-constellation img {
-  object-position: 50% 18%;
-  filter: saturate(0.78) contrast(1.08) brightness(0.82);
-}
-
-.hero-portrait figcaption,
-.leader-portrait figcaption {
-  position: absolute;
-  z-index: 4;
-  left: 9%;
-  right: 8%;
-  bottom: 7%;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 0.25rem 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(171, 219, 233, 0.34);
-}
-
-.hero-portrait figcaption small,
-.leader-portrait figcaption small {
-  grid-column: 1;
-  color: var(--cyan);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-}
-
-.hero-portrait figcaption strong,
-.leader-portrait figcaption strong {
-  grid-column: 1;
-  max-width: 78%;
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.3vw, 2.7rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-}
-
-.hero-portrait figcaption span,
-.leader-portrait figcaption span {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  max-width: 190px;
-  align-self: end;
-  color: #afc3ce;
-  font-size: 0.68rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.1em;
-  text-align: right;
-  text-transform: uppercase;
-}
-
-/* Opening-page caption only */
-.hero-portrait figcaption span {
-  max-width: 240px;
-  white-space: nowrap;
-  letter-spacing: 0.06em;
-  transform: translateX(-0.35rem);
-}
-
-.orbit {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  border: 1px solid rgba(60, 242, 255, 0.28);
-  border-radius: 50%;
-}
-
-.orbit::after {
-  position: absolute;
-  top: 48%;
-  right: -4px;
-  width: 7px;
-  height: 7px;
-  content: "";
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 12px var(--cyan);
-}
-
-.orbit-one {
-  width: 112%;
-  height: 50%;
-  top: 14%;
-  left: -8%;
-  transform: rotate(-8deg);
-}
-
-.orbit-two {
-  width: 87%;
-  height: 60%;
-  top: 8%;
-  left: 4%;
-  border-color: rgba(139, 92, 246, 0.34);
-  transform: rotate(20deg);
-}
-
-.voice-strip {
-  position: absolute;
-  z-index: 5;
-  left: 3.2vw;
-  right: 3.2vw;
-  bottom: 1.8rem;
-  height: 126px;
-  display: grid;
-  grid-template-columns: 170px repeat(6, 1fr);
-  border: 1px solid var(--line);
-  background: rgba(4, 15, 29, 0.83);
-  backdrop-filter: blur(12px);
-}
-
-.voice-strip-title,
-.voice-strip button {
-  min-width: 0;
-  border: 0;
-  border-right: 1px solid var(--line);
-  background: transparent;
-}
-
-.voice-strip-title {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1rem 1.4rem;
-}
-
-.voice-strip-title small {
-  margin-bottom: 0.5rem;
-  color: #a7bbc7;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-}
-
-.voice-strip-title strong {
-  font-family: var(--display);
-  font-size: 1.25rem;
-}
-
-.voice-strip button {
-  display: grid;
-  grid-template-columns: 50px 1fr;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.8rem;
-  cursor: pointer;
-  text-align: left;
-  transition: background 180ms ease;
-}
-
-.voice-strip button:hover {
-  background: rgba(60, 242, 255, 0.07);
-}
-
-.voice-strip button img {
-  width: 50px;
-  height: 70px;
-  object-fit: cover;
-  object-position: top;
-  filter: grayscale(1) contrast(1.1);
-  clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
-}
-
-.voice-strip button span {
-  min-width: 0;
-  font-family: var(--display);
-  font-size: clamp(0.78rem, 0.95vw, 1rem);
-  font-weight: 700;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.voice-strip button small {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: #9fb5c2;
-  font-family: var(--body);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-}
-
-.scroll-cue {
-  position: absolute;
-  right: 3.2vw;
-  bottom: 10.7rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  border: 0;
-  background: transparent;
-  color: #a7bbc7;
-  cursor: pointer;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.scroll-cue i {
-  width: 28px;
-  height: 1px;
-  display: block;
-  background: var(--cyan);
-  box-shadow: 0 0 8px var(--cyan);
-}
-
-.voices-slide,
-.influence-slide,
-.lessons-slide,
-.conflict-slide,
-.develop-slide,
-.alignment-slide {
-  grid-template-columns: minmax(320px, 0.74fr) minmax(0, 1.26fr);
-  gap: clamp(3rem, 7vw, 9rem);
-}
-
-.section-heading {
-  max-width: 680px;
-}
-
-.section-heading > p:last-child {
-  max-width: 540px;
-  color: #98adba;
-  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
-  line-height: 1.65;
-}
-
-.pair-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  border: 1px solid var(--line);
-  background: var(--line);
-}
-
-.pair-grid article {
-  position: relative;
-  min-height: 440px;
-  padding: 1.2rem;
-  overflow: hidden;
-  background: linear-gradient(160deg, rgba(9, 31, 54, 0.96), rgba(3, 12, 23, 0.96));
-}
-
-.pair-grid article > span {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  color: #4d6779;
-  font-family: var(--display);
-  font-size: 1rem;
-}
-
-.pair-faces {
-  height: 245px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.35rem;
-  margin-bottom: 1.6rem;
-}
-
-.pair-faces img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  filter: grayscale(1) contrast(1.08) brightness(0.75);
-}
-
-.pair-grid small {
-  display: block;
-  max-width: 100%;
-  color: var(--cyan);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.pair-grid h3 {
-  margin: 0.55rem 0 1rem;
-  font-size: clamp(1.3rem, 2vw, 2.25rem);
-  line-height: 0.9;
-}
-
-.pair-grid p {
-  color: #a2b8c5;
-  font-size: 0.84rem;
-  line-height: 1.55;
-}
-
-.slide-footer {
-  position: absolute;
-  left: 8vw;
-  right: 3.2vw;
-  bottom: 1.5rem;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
-  align-items: center;
-  gap: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: #8fa8b7;
-  font-size: 0.68rem;
-}
-
-.slide-footer small {
-  min-width: 0;
-  overflow: hidden;
-  font-size: inherit;
-  font-weight: 600;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.slide-footer button {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  border: 0;
-  background: transparent;
-  color: #b5c9d4;
-  cursor: pointer;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-.slide-footer button i {
-  color: var(--cyan);
-  font-size: 1rem;
-  font-style: normal;
-}
-
-.leader-slide {
-  grid-template-columns: minmax(350px, 0.93fr) minmax(380px, 0.82fr);
-  gap: clamp(3rem, 8vw, 10rem);
-}
-
-.leader-slide:nth-of-type(even) .leader-copy {
-  order: 2;
-}
-
-.leader-slide:nth-of-type(even) .leader-portrait {
-  order: 1;
-  justify-self: start;
-}
-
-.leader-copy {
-  max-width: 730px;
-}
-
-.leader-copy h2 {
-  max-width: 760px;
-  margin-bottom: 0.7rem;
-}
-
-.leader-style {
-  max-width: 100%;
-  margin-bottom: 1.8rem;
-  color: #adc1cc;
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.leader-copy blockquote {
-  max-width: 680px;
-  margin: 2.3rem 0;
-  color: #dceef3;
-  font-family: Georgia, serif;
-  font-size: clamp(1.3rem, 2vw, 2.25rem);
-  line-height: 1.28;
-}
-
-.evidence-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.evidence-list span {
-  min-width: 0;
-  min-height: 92px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.9rem 1rem;
-  border-right: 1px solid var(--line);
-  color: #b5c7d1;
-  font-size: 0.84rem;
-  line-height: 1.4;
-}
-
-.evidence-list span:last-child {
-  border-right: 0;
-}
-
-.evidence-list b {
-  color: var(--cyan);
-  font-family: var(--display);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.bridge-line {
-  margin-top: 1.7rem;
-  color: #c1d2da;
-  font-size: 0.98rem;
-  line-height: 1.5;
-}
-
-.bridge-line small {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  margin-bottom: 0.4rem;
-  color: #9fb6c4;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-.leader-portrait {
-  width: min(100%, 580px);
-  aspect-ratio: 0.8;
-}
-
-.archive-label {
-  position: absolute;
-  z-index: 4;
-  top: 3%;
-  right: 2%;
-  color: #a0b7c5;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-}
-
-.leader-colin-powell .leader-portrait img,
-.leader-john-cross .leader-portrait img {
-  object-position: 50% 10%;
-}
-
-.leader-william-mcraven .leader-portrait img {
-  object-position: 50% 12%;
-}
-
-.influence-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  border: 1px solid var(--line);
-  background: var(--line);
-}
-
-.influence-grid article {
-  position: relative;
-  min-height: 235px;
-  padding: 1.5rem;
-  overflow: hidden;
-  background: linear-gradient(145deg, rgba(7, 26, 45, 0.96), rgba(3, 13, 25, 0.96));
-}
-
-.influence-grid article::after {
-  position: absolute;
-  right: -35px;
-  bottom: -55px;
-  width: 150px;
-  height: 150px;
-  content: "";
-  border: 1px solid rgba(60, 242, 255, 0.13);
-  border-radius: 50%;
-}
-
-.influence-grid article > span {
-  float: right;
-  color: transparent;
-  font-family: var(--display);
-  font-size: 2.8rem;
-  -webkit-text-stroke: 1px rgba(60, 242, 255, 0.32);
-}
-
-.influence-grid small {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  color: var(--cyan);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  white-space: nowrap;
-}
-
-.influence-grid h3 {
-  max-width: 100%;
-  margin: 3rem 0 0.8rem;
-  font-size: clamp(1.8rem, 3vw, 3.3rem);
-  white-space: nowrap;
-}
-
-.influence-grid p {
-  max-width: 330px;
-  color: #a5bac6;
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
-.influence-note {
-  position: absolute;
-  left: 8vw;
-  bottom: 5.6rem;
-  color: #7f96a6;
-  font-size: 0.85rem;
-}
-
-.influence-note strong {
-  color: var(--frost);
-}
-
-.lesson-stack {
-  display: grid;
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-
-.lesson-stack article {
-  min-height: 150px;
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.2rem 1.8rem;
-  background: rgba(4, 15, 28, 0.94);
-  transition: background 180ms ease;
-}
-
-.lesson-stack article:hover {
-  background: rgba(8, 31, 52, 0.94);
-}
-
-.lesson-stack article > strong {
-  color: transparent;
-  font-family: var(--display);
-  font-size: 4.2rem;
-  -webkit-text-stroke: 1px rgba(60, 242, 255, 0.48);
-}
-
-.lesson-stack small {
-  display: block;
-  max-width: 100%;
-  color: var(--cyan);
-  font-size: clamp(0.66rem, 0.72vw, 0.74rem);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.lesson-stack article:last-child small {
-  white-space: normal;
-  text-wrap: balance;
-}
-
-.lesson-stack h3 {
-  margin: 0.25rem 0 0.45rem;
-  font-size: clamp(1.45rem, 2.2vw, 2.45rem);
-}
-
-.lesson-stack p {
-  margin: 0;
-  color: #a6bbc7;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-.decision-orbit {
-  position: relative;
-  min-height: 580px;
-  border: 1px solid rgba(60, 242, 255, 0.12);
-  border-radius: 50%;
-}
-
-.decision-orbit::before,
-.decision-orbit::after {
-  position: absolute;
-  inset: 13%;
-  content: "";
-  border: 1px solid rgba(139, 92, 246, 0.24);
-  border-radius: 50%;
-  transform: rotate(21deg);
-}
-
-.decision-orbit::after {
-  inset: 27%;
-  border-color: rgba(60, 242, 255, 0.22);
-  transform: rotate(-13deg);
-}
-
-.decision-core {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  width: 205px;
-  height: 205px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  border: 1px solid rgba(60, 242, 255, 0.5);
-  border-radius: 50%;
-  background: rgba(5, 19, 34, 0.86);
-  box-shadow: 0 0 60px rgba(60, 242, 255, 0.08);
-  transform: translate(-50%, -50%);
-}
-
-.decision-core small {
-  color: #a1b8c5;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-.decision-core strong {
-  color: var(--cyan);
-  font-family: var(--display);
-  font-size: 1.8rem;
-}
-
-.decision-orbit article {
-  position: absolute;
-  z-index: 3;
-  width: 270px;
-  padding: 1.1rem 1.25rem;
-  border-left: 2px solid var(--cyan);
-  background: rgba(4, 15, 29, 0.82);
-  backdrop-filter: blur(10px);
-}
-
-.decision-orbit article > span {
-  color: #91aab9;
-  font-family: var(--display);
-  font-size: 0.76rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.decision-orbit article h3 {
-  margin: 0.35rem 0;
-  font-size: 1.45rem;
-}
-
-.decision-orbit article p,
-.decision-orbit article small {
-  margin: 0;
-  color: #aec1cc;
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-
-.decision-orbit article small {
-  display: block;
-  max-width: 100%;
-  margin-top: 0.4rem;
-  color: #8fa8b7;
-  white-space: nowrap;
-}
-
-.decision-orbit article p {
-  white-space: nowrap;
-}
-
-.decision-a {
-  top: 3%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.decision-b {
-  left: -2%;
-  bottom: 13%;
-}
-
-.decision-c {
-  right: -2%;
-  bottom: 13%;
-}
-
-.team-slide {
-  grid-template-columns: minmax(360px, 0.8fr) minmax(420px, 1fr);
-  gap: clamp(3rem, 8vw, 10rem);
-}
-
-.team-image {
-  position: relative;
-  height: min(70vh, 720px);
-  max-width: 570px;
-  border: 1px solid var(--line);
-  clip-path: polygon(13% 0, 100% 0, 100% 91%, 90% 100%, 0 100%, 0 12%);
-}
-
-.team-image::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(to top, #020813, transparent 58%), linear-gradient(120deg, rgba(60, 242, 255, 0.18), transparent 44%);
-}
-
-.team-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  filter: grayscale(1) contrast(1.12) brightness(0.78);
-}
-
-.team-image span {
-  position: absolute;
-  z-index: 2;
-  left: 1.5rem;
-  bottom: 1.5rem;
-  color: var(--cyan);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  white-space: nowrap;
-}
-
-.team-copy {
-  max-width: 760px;
-}
-
-.lead-line {
-  max-width: 630px;
-  color: #a8bdc9;
-  font-family: Georgia, serif;
-  font-size: clamp(1.2rem, 1.7vw, 1.8rem);
-  line-height: 1.45;
-}
-
-.signal-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 2rem 0;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-
-.signal-grid span {
-  min-width: 0;
-  min-height: 84px;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  color: #bfd0d9;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.signal-grid b {
-  flex: 0 0 auto;
-  color: var(--cyan);
-  font-family: var(--display);
-  font-size: 0.88rem;
-}
-
-.team-copy blockquote {
-  padding-left: 1.2rem;
-  border-left: 2px solid var(--violet);
-  color: #d8e9ee;
-  font-family: Georgia, serif;
-  font-size: clamp(1.15rem, 1.6vw, 1.7rem);
-  font-style: italic;
-}
-
-.development-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  border: 1px solid var(--line);
-  background: var(--line);
-}
-
-.development-grid article {
-  min-height: 220px;
-  padding: 1.4rem;
-  background: linear-gradient(145deg, rgba(7, 26, 45, 0.96), rgba(3, 13, 25, 0.96));
-}
-
-.development-grid article > strong {
-  float: right;
-  color: transparent;
-  font-family: var(--display);
-  font-size: 2.4rem;
-  -webkit-text-stroke: 1px rgba(60, 242, 255, 0.3);
-}
-
-.development-grid small {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  color: var(--cyan);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.development-grid h3 {
-  margin: 3.2rem 0 0.7rem;
-  font-size: clamp(1.6rem, 2.4vw, 2.6rem);
-}
-
-.development-grid p {
-  margin-bottom: 0.7rem;
-  color: #b1c4ce;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  white-space: nowrap;
-}
-
-.development-grid article > span {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  color: #91aab8;
-  font-size: clamp(0.62rem, 0.72vw, 0.72rem);
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.development-note {
-  position: absolute;
-  left: 8vw;
-  bottom: 5.6rem;
-  color: #7f96a6;
-  font-size: 0.85rem;
-}
-
-.development-note strong {
-  color: var(--frost);
-}
-
-.alignment-map {
-  position: relative;
-  min-height: 600px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: start;
-  gap: 1px;
-  padding-bottom: 210px;
-  background: var(--line);
-}
-
-.alignment-map article {
-  min-height: 335px;
-  padding: 1.5rem;
-  background: rgba(4, 15, 29, 0.96);
-}
-
-.alignment-map article > span {
-  color: transparent;
-  font-family: var(--display);
-  font-size: 3.2rem;
-  -webkit-text-stroke: 1px rgba(60, 242, 255, 0.35);
-}
-
-.alignment-map small {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  margin-top: 1.6rem;
-  color: var(--cyan);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  white-space: nowrap;
-}
-
-.alignment-map h3 {
-  max-width: 100%;
-  margin: 0.55rem 0 1.5rem;
-  font-size: clamp(1.35rem, 2.1vw, 2.2rem);
-  line-height: 1;
-  text-wrap: balance;
-}
-
-.alignment-map p {
-  color: #a9bdc8;
-  font-size: 0.88rem;
-  line-height: 1.7;
-}
-
-.alignment-core {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  width: min(62%, 520px);
-  min-height: 160px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  border: 1px solid rgba(60, 242, 255, 0.38);
-  background: linear-gradient(100deg, rgba(7, 26, 45, 0.95), rgba(23, 20, 59, 0.85));
-  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
-  transform: translateX(-50%);
-}
-
-.alignment-core small {
-  width: max-content;
-  max-width: 100%;
-  margin: 0 auto 0.8rem;
-  color: #b4c8d2;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.alignment-core strong {
-  color: var(--cyan);
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.6vw, 2.8rem);
-  letter-spacing: 0.035em;
-  white-space: nowrap;
-}
-
-.closing-slide {
-  display: block;
-  padding-top: 16vh;
-  text-align: center;
-}
-
-.closing-copy {
-  position: relative;
-  z-index: 2;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.closing-copy h2 {
-  margin-bottom: 2.1rem;
-  font-size: clamp(4rem, 8.6vw, 9.5rem);
-}
-
-.closing-copy > p:last-of-type {
-  color: #91a9b8;
-  font-family: Georgia, serif;
-  font-size: clamp(1rem, 1.5vw, 1.5rem);
-}
-
-.closing-code {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 2rem;
-}
-
-.closing-code span {
-  padding: 0.72rem 1.1rem;
-  border: 1px solid rgba(139, 196, 222, 0.35);
-  color: #c5d7df;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.replay-button {
-  margin-top: 1.5rem;
-  padding: 0.95rem 1.25rem;
-  border: 1px solid var(--cyan);
-  background: rgba(60, 242, 255, 0.07);
-  color: var(--frost);
-  cursor: pointer;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  white-space: nowrap;
-  transition: background 180ms ease, color 180ms ease;
-}
-
-.replay-button:hover {
-  background: var(--cyan);
-  color: var(--ink);
-}
-
-.replay-button i {
-  margin-left: 0.75rem;
-  color: var(--cyan);
-  font-style: normal;
-}
-
-.replay-button:hover i {
-  color: var(--ink);
-}
-
-.closing-orbits {
-  position: absolute;
-  inset: 4% 8%;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.closing-orbits i {
-  position: absolute;
-  width: min(85vw, 1200px);
-  height: 42vh;
-  border: 1px solid rgba(60, 242, 255, 0.14);
-  border-radius: 50%;
-  transform: rotate(-7deg);
-}
-
-.closing-orbits i:nth-child(2) {
-  width: min(70vw, 960px);
-  height: 56vh;
-  border-color: rgba(139, 92, 246, 0.18);
-  transform: rotate(17deg);
-}
-
-.closing-orbits i:nth-child(3) {
-  width: min(46vw, 650px);
-  height: 62vh;
-  transform: rotate(35deg);
-}
-
-.source-footer {
-  position: absolute;
-  left: 3.2vw;
-  right: 3.2vw;
-  bottom: 1.5rem;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: #93acba;
-  font-size: 0.68rem;
-  line-height: 1.5;
-  letter-spacing: 0.07em;
-}
-
-.source-footer > span {
-  flex: 0 0 auto;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.source-footer div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.6rem 1rem;
-}
-
-.source-footer a {
-  color: #a5bbc7;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.source-footer a:hover {
-  color: var(--cyan);
-}
-
-@media (max-width: 1180px) {
-  .hud {
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .hud-nav {
-    display: none;
-  }
-
-  .hero-slide {
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 2rem;
-  }
-
-  .voice-strip {
-    grid-template-columns: 140px repeat(6, 1fr);
-  }
-
-  .voice-strip button {
-    grid-template-columns: 1fr;
-    gap: 0.45rem;
-  }
-
-  .voice-strip button img {
-    width: 42px;
-    height: 52px;
-  }
-
-  .voice-strip button span {
-    font-size: 0.78rem;
-  }
-
-  .leader-slide,
-  .voices-slide,
-  .influence-slide,
-  .lessons-slide,
-  .conflict-slide,
-  .develop-slide,
-  .alignment-slide {
-    gap: 3rem;
-  }
-
-  .pair-grid article {
-    min-height: 390px;
-  }
-
-  .pair-faces {
-    height: 200px;
-  }
-}
-
-@media (max-width: 900px) {
-  html {
-    scroll-snap-type: none;
-  }
-
-  .hud {
-    left: 1rem;
-    right: 1rem;
-    grid-template-columns: auto 1fr auto auto;
-    height: 72px;
-  }
-
-  .hud-count {
-    min-width: 58px;
-  }
-
-  .hud-count strong {
-    font-size: 1.2rem;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .hud-nav {
-    position: absolute;
-    top: 72px;
-    right: 0;
-    left: 0;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 0.7rem;
-    border: 1px solid var(--line);
-    background: rgba(2, 8, 19, 0.98);
-  }
-
-  .hud-nav.is-open {
-    display: flex;
-  }
-
-  .hud-nav button {
-    padding: 0.9rem;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-  }
-
-  .progress-rail,
-  .chapter-readout {
-    display: none;
-  }
-
-  .slide {
-    min-height: auto;
-    padding: 7.5rem 1.25rem 6rem;
-    scroll-snap-align: none;
-  }
-
-  .hero-slide,
-  .leader-slide,
-  .voices-slide,
-  .influence-slide,
-  .lessons-slide,
-  .conflict-slide,
-  .team-slide,
-  .develop-slide,
-  .alignment-slide {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-slide {
-    padding-bottom: 7.5rem;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(4rem, 19vw, 7rem);
-  }
-
-  .hero-portrait,
-  .leader-portrait {
-    justify-self: center;
-    width: min(100%, 560px);
-  }
-
-  .voice-strip {
-    position: static;
-    grid-template-columns: repeat(3, 1fr);
-    height: auto;
-    margin-top: 2rem;
-  }
-
-  .voice-strip-title {
-    grid-column: 1 / -1;
-    min-height: 90px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .voice-strip button {
-    min-height: 112px;
-    grid-template-columns: 44px 1fr;
-  }
-
-  .scroll-cue {
-    display: none;
-  }
-
-  .pair-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pair-grid article {
-    min-height: auto;
-  }
-
-  .pair-faces {
-    height: 270px;
-  }
-
-  .leader-slide:nth-of-type(even) .leader-copy,
-  .leader-slide:nth-of-type(even) .leader-portrait {
-    order: initial;
-  }
-
-  .leader-copy h2,
-  h2 {
-    font-size: clamp(3.4rem, 15vw, 6rem);
-  }
-
-  .leader-copy blockquote {
-    font-size: 1.3rem;
-  }
-
-  .decision-orbit {
-    min-height: 650px;
-  }
-
-  .team-image {
-    height: 65vh;
-    width: 100%;
-    justify-self: center;
-  }
-
-  .development-note {
-    position: static;
-    margin-top: 2rem;
-  }
-
-  .influence-note {
-    position: static;
-    margin-top: 2rem;
-  }
-
-  .alignment-map {
-    grid-template-columns: 1fr;
-    padding-bottom: 190px;
-  }
-
-  .alignment-map article {
-    min-height: auto;
-  }
-
-  .alignment-core {
-    width: 88%;
-  }
-
-  .closing-slide {
-    min-height: 100svh;
-    padding-top: 9rem;
-  }
-
-  .closing-copy h2 {
-    font-size: clamp(3.4rem, 15vw, 7rem);
-  }
-
-  .source-footer {
-    position: static;
-    flex-direction: column;
-    margin-top: 5rem;
-  }
-
-  .source-footer div {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 700px) {
-  .development-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .development-grid article > span {
-    width: auto;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 560px) {
-
-.alignment-core strong {
-  font-size: clamp(1.15rem, 5.8vw, 1.7rem);
-  white-space: nowrap;
-}
-
-.leader-style {
-  white-space: normal;
-  text-wrap: balance;
-}
-
-.hero-portrait figcaption,
-.leader-portrait figcaption {
-  left: 6%;
-  right: 6%;
-  grid-template-columns: 1fr;
-  gap: 0.35rem;
-}
-
-.hero-portrait figcaption strong,
-.leader-portrait figcaption strong {
-  grid-column: 1;
-  max-width: 100%;
-}
-
-.hero-portrait figcaption span,
-.leader-portrait figcaption span {
-  grid-column: 1;
-  grid-row: auto;
-  max-width: 100%;
-  align-self: auto;
-  font-size: clamp(0.58rem, 2.3vw, 0.68rem);
-  letter-spacing: 0.035em;
-  text-align: left;
-  white-space: nowrap;
-  transform: none;
-}
-  
-  .hud-title {
-    display: none;
-  }
-
-  .hud {
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .hud-count {
-    justify-self: end;
-  }
-
-  .menu-toggle {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .hud-count {
-    display: none;
-  }
-
-  .keyword-row span {
-    width: 100%;
-  }
-
-  .voice-strip {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .voice-strip button {
-    grid-template-columns: 38px 1fr;
-    padding: 0.65rem;
-  }
-
-  .evidence-list,
-  .influence-grid,
-  .development-grid,
-  .signal-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .evidence-list span {
-    min-height: 66px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .lesson-stack article {
-    grid-template-columns: 60px 1fr;
-    gap: 0.6rem;
-    padding: 1rem;
-  }
-
-  .lesson-stack article > strong {
-    font-size: 2.6rem;
-  }
-
-  .decision-orbit {
-    display: grid;
-    gap: 1rem;
-    min-height: auto;
-    padding: 1rem;
-    border-radius: 0;
-  }
-
-  .decision-orbit::before,
-  .decision-orbit::after {
-    display: none;
-  }
-
-  .decision-core,
-  .decision-orbit article {
-    position: static;
-    width: 100%;
-    transform: none;
-  }
-
-  .decision-core {
-    height: 130px;
-    border-radius: 0;
-  }
-
-  .decision-a,
-  .decision-b,
-  .decision-c {
-    inset: auto;
-  }
-
-  .slide-footer {
-    left: 1.25rem;
-    right: 1.25rem;
-  }
-
-  .slide-footer small {
-    display: none;
-  }
-
-  .closing-orbits {
-    opacity: 0.5;
-  }
-}
-
-@media (max-width: 420px) {
-  .voice-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .voice-strip button {
-    grid-template-columns: 50px 1fr;
-    min-height: 96px;
-  }
-
-  .voice-strip button span {
-    font-size: 0.82rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0b">
+  <meta name="description" content="A continuous-scroll presentation of Learning Group 2 team measures of effectiveness.">
+  <title>LG2 | Team Measures in Motion</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #090b0b;
+      --ink-soft: #111414;
+      --paper: #f4f1e8;
+      --paper-dim: #b9b9af;
+      --line: rgba(244, 241, 232, 0.16);
+      --line-strong: rgba(244, 241, 232, 0.34);
+      --sustain: #9ce45a;
+      --sustain-rgb: 156, 228, 90;
+      --improve: #ffe22f;
+      --improve-rgb: 255, 226, 47;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --mx: 50%;
+      --my: 50%;
+      --ambient-color: rgba(156, 228, 90, .085);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      background: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Aptos", "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .48;
+      background:
+        radial-gradient(36rem 36rem at var(--mx) var(--my), var(--ambient-color), transparent 64%),
+        linear-gradient(90deg, transparent 49.8%, rgba(255, 255, 255, .018) 50%, transparent 50.2%);
+      mix-blend-mode: screen;
+    }
+
+    .grain {
+      position: fixed;
+      inset: -50%;
+      z-index: 21;
+      pointer-events: none;
+      opacity: .055;
+      background-image:
+        repeating-radial-gradient(circle at 17% 32%, transparent 0, #fff .55px, transparent 1px, transparent 3px);
+      background-size: 5px 5px;
+      animation: grain 240ms steps(2) infinite;
+    }
+
+    @keyframes grain {
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(1.2%, -1.5%, 0); }
+      50% { transform: translate3d(-1%, 1.1%, 0); }
+      75% { transform: translate3d(1.4%, .7%, 0); }
+      100% { transform: translate3d(-.7%, -1.2%, 0); }
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      min-height: 74px;
+      padding: 0 3.2vw;
+      color: var(--paper);
+      background: linear-gradient(to bottom, rgba(9, 11, 11, .84), transparent);
+      pointer-events: none;
+    }
+
+    .brand,
+    .chapter {
+      font-size: .69rem;
+      font-weight: 760;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      justify-self: start;
+    }
+
+    .brand::before {
+      content: "";
+      display: inline-block;
+      width: .55rem;
+      height: .55rem;
+      margin-right: .55rem;
+      border-radius: 50%;
+      background: var(--sustain);
+      box-shadow: 0 0 0 5px rgba(var(--sustain-rgb), .12);
+      vertical-align: -.03rem;
+    }
+
+    .chapter {
+      justify-self: center;
+      color: var(--paper-dim);
+      transition: opacity 300ms ease;
+    }
+
+    .top-actions {
+      justify-self: end;
+      display: flex;
+      gap: .55rem;
+      pointer-events: auto;
+    }
+
+    .control {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 2.35rem;
+      padding: 0 .9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .42);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      font-size: .66rem;
+      font-weight: 760;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: border-color 220ms ease, background 220ms ease, transform 220ms ease;
+    }
+
+    .control:hover {
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, .08);
+      transform: translateY(-1px);
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, .07);
+      transform-origin: left;
+    }
+
+    .progress > span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sustain) 0 72%, var(--improve) 72%);
+      transform: scaleX(0);
+      transform-origin: left;
+      will-change: transform;
+    }
+
+    .rail {
+      position: fixed;
+      top: 50%;
+      right: max(1.4rem, 2.6vw);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: .82rem;
+      transform: translateY(-50%);
+    }
+
+    .rail a {
+      position: relative;
+      display: block;
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 50%;
+      background: transparent;
+      transition: transform 220ms ease, background 220ms ease, border-color 220ms ease;
+    }
+
+    .rail a::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 50%;
+      right: 1rem;
+      width: max-content;
+      padding: .35rem .55rem;
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .88);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translate(6px, -50%);
+      pointer-events: none;
+      transition: 180ms ease;
+    }
+
+    .rail a:hover::before,
+    .rail a:focus-visible::before {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
+
+    .rail a.active {
+      border-color: var(--paper);
+      background: var(--paper);
+      transform: scale(1.55);
+    }
+
+    .slide {
+      --accent: var(--paper);
+      --accent-rgb: 244, 241, 232;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(6.5rem, 10vh, 8rem) clamp(2rem, 7vw, 7rem) clamp(4rem, 7vh, 6rem);
+      overflow: hidden;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        var(--ink);
+      background-size: clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(70rem 60rem at 85% 100%, rgba(var(--accent-rgb), .11), transparent 62%),
+        linear-gradient(135deg, rgba(var(--accent-rgb), .035), transparent 42%);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(54vw, 48rem);
+      aspect-ratio: 1;
+      right: -18vw;
+      top: 50%;
+      border: 1px solid rgba(var(--accent-rgb), .2);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 5vw rgba(var(--accent-rgb), .02),
+        0 0 0 10vw rgba(var(--accent-rgb), .018);
+      transform: translateY(calc(-50% + var(--orb-y, 0px))) rotate(var(--orb-rotate, 0deg));
+      will-change: transform;
+    }
+
+    .slide--sustain {
+      --accent: var(--sustain);
+      --accent-rgb: var(--sustain-rgb);
+    }
+
+    .slide--improve {
+      --accent: var(--improve);
+      --accent-rgb: var(--improve-rgb);
+    }
+
+    .slide__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--paper-dim);
+      font-size: .7rem;
+      font-weight: 760;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .slide__eyebrow::before {
+      content: "";
+      width: 2.4rem;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      width: max-content;
+      min-height: 2rem;
+      padding: 0 .82rem;
+      border: 1px solid rgba(var(--accent-rgb), .42);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), .1);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+      font-size: .66rem;
+      font-weight: 820;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .status::before {
+      content: "";
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .13);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 900ms var(--ease),
+        transform 900ms var(--ease);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .is-visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gsap-ready .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .hero {
+      grid-template-rows: auto 1fr auto;
+      align-items: stretch;
+      background:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        radial-gradient(70rem 45rem at 72% 55%, rgba(var(--sustain-rgb), .13), transparent 56%),
+        var(--ink);
+      background-size: clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), auto, auto;
+    }
+
+    .hero::after {
+      width: min(64vw, 58rem);
+      right: -11vw;
+      border-color: rgba(var(--sustain-rgb), .21);
+      box-shadow:
+        0 0 0 5vw rgba(var(--sustain-rgb), .02),
+        0 0 0 10vw rgba(var(--sustain-rgb), .018),
+        0 0 0 15vw rgba(var(--sustain-rgb), .012);
+    }
+
+    .hero__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 4rem;
+    }
+
+    .hero__main {
+      align-self: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(15rem, .6fr);
+      align-items: end;
+      gap: clamp(2rem, 6vw, 7rem);
+      padding: 3vh 4rem 3vh 0;
+    }
+
+    .hero h1 {
+      max-width: 9ch;
+      margin: 0;
+      font-size: clamp(4.5rem, 11.5vw, 11.8rem);
+      font-weight: 820;
+      letter-spacing: -.075em;
+      line-height: .78;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--sustain);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .92em;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -.09em;
+      transform: translateX(.08em);
+    }
+
+    .hero__aside {
+      padding: 1.4rem 0 1rem 1.4rem;
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .hero__aside p {
+      max-width: 27rem;
+      margin: 1.25rem 0 2.4rem;
+      color: var(--paper-dim);
+      font-size: clamp(1rem, 1.35vw, 1.28rem);
+      line-height: 1.55;
+    }
+
+    .average {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: 1rem;
+    }
+
+    .average strong {
+      color: var(--sustain);
+      font-size: clamp(3.6rem, 7vw, 6.4rem);
+      font-weight: 780;
+      letter-spacing: -.08em;
+      line-height: .8;
+    }
+
+    .average span {
+      padding-bottom: .2rem;
+      color: var(--paper-dim);
+      font-size: .64rem;
+      font-weight: 760;
+      letter-spacing: .14em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .hero__footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-right: 4rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+    }
+
+    .legend__item {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem .72rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      color: var(--paper-dim);
+      background: rgba(255, 255, 255, .025);
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .legend__item i {
+      width: .6rem;
+      height: .6rem;
+      border-radius: 2px;
+      background: var(--key);
+      box-shadow: 0 0 1rem var(--key);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: .9rem;
+      color: var(--paper-dim);
+      font-size: .63rem;
+      font-weight: 740;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue i {
+      position: relative;
+      display: inline-grid;
+      place-items: start center;
+      width: 1.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 99px;
+    }
+
+    .scroll-cue i::after {
+      content: "";
+      width: 2px;
+      height: .6rem;
+      margin-top: .45rem;
+      background: var(--paper);
+      animation: scroll-cue 1.8s var(--ease) infinite;
+    }
+
+    @keyframes scroll-cue {
+      0% { opacity: 0; transform: translateY(0); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(.85rem); }
+    }
+
+    .measure {
+      grid-template-rows: auto 1fr;
+    }
+
+    .measure__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-right: 4rem;
+    }
+
+    .measure__body {
+      align-self: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(19rem, .8fr);
+      align-items: center;
+      gap: clamp(3rem, 7vw, 8.5rem);
+      padding: 3vh 4rem 0 0;
+    }
+
+    .measure__number {
+      display: block;
+      margin-bottom: clamp(1rem, 2.5vh, 2rem);
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.3rem, 6vw, 6.3rem);
+      font-style: italic;
+      line-height: .8;
+      text-shadow: 0 0 2.5rem rgba(var(--accent-rgb), .18);
+    }
+
+    .measure h2 {
+      max-width: 14ch;
+      margin: 0;
+      font-size: clamp(2.65rem, 5.5vw, 6.25rem);
+      font-weight: 730;
+      letter-spacing: -.055em;
+      line-height: .94;
+    }
+
+    .measure h2 em {
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .competencies {
+      --lrm-sweep: 0;
+      position: relative;
+      display: block;
+      max-width: 48rem;
+      margin-top: clamp(1.6rem, 3vh, 2.7rem);
+      overflow: hidden;
+      border: 1px solid rgba(var(--accent-rgb), .3);
+      border-radius: .65rem;
+      background: rgba(var(--accent-rgb), .055);
+      box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .18);
+    }
+
+    .competencies::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 3;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 1.2rem rgba(var(--accent-rgb), .75);
+      transform: scaleX(var(--lrm-sweep));
+      transform-origin: left;
+      will-change: transform;
+    }
+
+    .lrm-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .82rem 1.05rem;
+      border-bottom: 1px solid rgba(var(--accent-rgb), .24);
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 820;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .lrm-heading small {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.5rem;
+      min-height: 1.35rem;
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--accent);
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+
+    .lrm-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--lrm-columns, 1), minmax(0, 1fr));
+    }
+
+    .competency {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: .38rem;
+      padding: 1.08rem 1.05rem 1.15rem;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .36);
+      font-size: .98rem;
+    }
+
+    .competency + .competency {
+      border-left: 1px solid rgba(var(--accent-rgb), .2);
+    }
+
+    .competency b {
+      color: var(--paper);
+      font-size: 1.24rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .lrm-detail {
+      color: var(--paper-dim);
+      font-size: 1rem;
+      line-height: 1.42;
+    }
+
+    .lrm-detail em {
+      color: var(--paper);
+      font-style: normal;
+    }
+
+    .score-panel {
+      position: relative;
+      display: grid;
+      gap: 1rem;
+      padding-left: clamp(1.5rem, 3vw, 3rem);
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .score {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: 1rem;
+      padding-bottom: 1.45rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .score__value {
+      color: var(--accent);
+      font-size: clamp(5.2rem, 9vw, 9rem);
+      font-weight: 800;
+      letter-spacing: -.1em;
+      line-height: .72;
+    }
+
+    .score__meta {
+      padding-bottom: .2rem;
+    }
+
+    .score__meta strong,
+    .score__meta span {
+      display: block;
+    }
+
+    .score__meta strong {
+      color: var(--paper);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .score__meta span {
+      margin-top: .35rem;
+      color: var(--paper-dim);
+      font-size: .7rem;
+    }
+
+    .score__track {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .32rem;
+      margin-top: .65rem;
+    }
+
+    .score__track i {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .13);
+    }
+
+    .score__track i.on {
+      background: var(--accent);
+      box-shadow: 0 0 .8rem rgba(var(--accent-rgb), .38);
+    }
+
+    .strategy {
+      padding: 1.45rem 0 .2rem;
+    }
+
+    .strategy__label {
+      display: block;
+      margin-bottom: .95rem;
+      color: var(--accent);
+      font-size: .68rem;
+      font-weight: 820;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .strategy p {
+      max-width: 31rem;
+      margin: 0;
+      color: var(--paper);
+      font-size: clamp(1.25rem, 2vw, 1.85rem);
+      font-weight: 480;
+      letter-spacing: -.02em;
+      line-height: 1.28;
+    }
+
+    .strategy__beats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .48rem;
+      margin-top: 1.35rem;
+    }
+
+    .strategy__beats span {
+      padding: .62rem .82rem;
+      border: 1px solid rgba(var(--accent-rgb), .28);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), .07);
+      font-size: clamp(.76rem, .82vw, .9rem);
+      font-weight: 760;
+      letter-spacing: .07em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      will-change: transform, opacity;
+    }
+
+    .summary {
+      --accent: var(--paper);
+      --accent-rgb: 244, 241, 232;
+      grid-template-rows: auto 1fr auto;
+      background:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        radial-gradient(50rem 40rem at 20% 85%, rgba(var(--sustain-rgb), .11), transparent 65%),
+        radial-gradient(42rem 36rem at 80% 16%, rgba(var(--improve-rgb), .08), transparent 66%),
+        var(--ink);
+      background-size: clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), clamp(56px, 6vw, 92px) clamp(56px, 6vw, 92px), auto, auto, auto;
+    }
+
+    .summary__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 4rem;
+    }
+
+    .summary__main {
+      align-self: center;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(22rem, 1.08fr);
+      align-items: end;
+      gap: clamp(3rem, 7vw, 8rem);
+      padding: 2vh 4rem 1vh 0;
+    }
+
+    .summary h2 {
+      max-width: 10ch;
+      margin: 0;
+      font-size: clamp(3.4rem, 7.4vw, 8.2rem);
+      font-weight: 780;
+      letter-spacing: -.07em;
+      line-height: .86;
+      text-transform: uppercase;
+    }
+
+    .summary h2 em {
+      color: var(--sustain);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .summary__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: var(--line);
+    }
+
+    .summary-card {
+      position: relative;
+      min-height: 12rem;
+      padding: 1.3rem;
+      color: var(--paper);
+      background: rgba(9, 11, 11, .9);
+      text-decoration: none;
+      transition: background 260ms ease;
+    }
+
+    .summary-card:hover {
+      background: rgba(var(--card-rgb), .11);
+    }
+
+    .summary-card--sustain {
+      --card: var(--sustain);
+      --card-rgb: var(--sustain-rgb);
+    }
+
+    .summary-card--improve {
+      --card: var(--improve);
+      --card-rgb: var(--improve-rgb);
+    }
+
+    .summary-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--card);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-top: 3rem;
+      font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+      letter-spacing: -.025em;
+      line-height: 1.1;
+    }
+
+    .summary-card small {
+      display: block;
+      margin-top: .6rem;
+      color: var(--paper-dim);
+      line-height: 1.4;
+    }
+
+    .summary__footer {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 2rem;
+      padding-right: 4rem;
+      color: var(--paper-dim);
+      font-size: .66rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .summary__footer::before {
+      content: "";
+      height: 1px;
+      background: var(--line);
+    }
+
+    .metric-pair {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .metric-pair b {
+      color: var(--paper);
+      font-size: 1rem;
+    }
+
+    .metric-pair--sustain b {
+      color: var(--sustain);
+    }
+
+    .metric-pair--improve b {
+      color: var(--improve);
+    }
+
+    .screen-reader {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        min-height: 64px;
+        grid-template-columns: 1fr auto;
+        padding: 0 1.25rem;
+      }
+
+      .chapter,
+      .control__label {
+        display: none;
+      }
+
+      .control {
+        width: 2.35rem;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .rail {
+        right: .7rem;
+      }
+
+      .slide {
+        padding: 5.5rem 2.2rem 3rem 1.4rem;
+      }
+
+      .hero__header,
+      .measure__header,
+      .summary__top {
+        padding-right: 1rem;
+      }
+
+      .hero__main,
+      .measure__body,
+      .summary__main {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 2rem;
+        padding-right: 1rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(4rem, 18vw, 8rem);
+      }
+
+      .hero__aside {
+        max-width: 36rem;
+      }
+
+      .hero__aside p {
+        margin: .9rem 0 1.3rem;
+      }
+
+      .hero__footer {
+        padding-right: 1rem;
+      }
+
+      .scroll-cue span {
+        display: none;
+      }
+
+      .measure__body {
+        align-self: center;
+      }
+
+      .measure h2 {
+        font-size: clamp(2.5rem, 9vw, 4.8rem);
+      }
+
+      .score-panel {
+        grid-template-columns: .75fr 1.25fr;
+        gap: 1.3rem;
+        padding: 1.4rem 0 0;
+        border-top: 1px solid var(--line-strong);
+        border-left: 0;
+      }
+
+      .score {
+        padding: 0 1.2rem 0 0;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+      }
+
+      .strategy {
+        padding: 0;
+      }
+
+      .strategy p {
+        font-size: clamp(1.08rem, 3.2vw, 1.45rem);
+      }
+
+      .summary__main {
+        align-self: center;
+      }
+
+      .summary h2 {
+        font-size: clamp(3.2rem, 12vw, 6.5rem);
+      }
+
+      .summary__grid {
+        max-width: 42rem;
+      }
+
+      .summary__footer {
+        padding-right: 1rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      html {
+        scroll-snap-type: y proximity;
+      }
+
+      .slide {
+        min-height: 100svh;
+      }
+
+      .rail {
+        display: none;
+      }
+
+      .brand {
+        font-size: .62rem;
+      }
+
+      .hero {
+        min-height: 100svh;
+      }
+
+      .hero__main {
+        padding-top: 1rem;
+      }
+
+      .hero__footer {
+        align-items: center;
+      }
+
+      .legend {
+        gap: .35rem;
+      }
+
+      .legend__item {
+        font-size: .56rem;
+      }
+
+      .measure__header .slide__eyebrow {
+        display: none;
+      }
+
+      .measure__body {
+        gap: 1.5rem;
+      }
+
+      .measure__number {
+        margin-bottom: .8rem;
+        font-size: 3rem;
+      }
+
+      .measure h2 {
+        font-size: clamp(2.1rem, 10.8vw, 3.5rem);
+      }
+
+      .competencies {
+        margin-top: 1.25rem;
+      }
+
+      .lrm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .competency + .competency {
+        border-top: 1px solid rgba(var(--accent-rgb), .2);
+        border-left: 0;
+      }
+
+      .score-panel {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .score {
+        padding: 0 0 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .score__value {
+        font-size: 5.2rem;
+      }
+
+      .strategy__beats {
+        margin-top: .9rem;
+      }
+
+      .summary__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .summary-card {
+        min-height: 9rem;
+        padding: .9rem;
+      }
+
+      .summary-card strong {
+        margin-top: 1.7rem;
+        font-size: 1rem;
+      }
+
+      .summary-card small {
+        display: none;
+      }
+
+      .summary__footer {
+        grid-template-columns: 1fr 1fr;
+        gap: .8rem;
+      }
+
+      .summary__footer::before {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      .topbar,
+      .progress,
+      .rail,
+      .ambient,
+      .grain,
+      .scroll-cue {
+        display: none !important;
+      }
+
+      .slide {
+        min-height: 100vh;
+        break-after: page;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="orbital-site"><a class="skip-link" href="#opening">Skip to presentation</a><header class="hud" aria-label="Presentation controls"><button class="brand-mark" aria-label="Return to opening slide">W2</button><div class="hud-title">GROUP LEADERSHIP ANALYSIS</div><nav class="hud-nav " aria-label="Presentation chapters"><button>Brief</button><button>Q1 · Leaders</button><button>Q2 · Influence</button><button>Q7 · Develop</button></nav><div class="hud-count" aria-live="polite"><strong>01</strong><span>/ 15</span></div><button class="menu-toggle" aria-label="Toggle chapter menu" aria-expanded="false"><span></span><span></span></button></header><aside class="progress-rail" aria-hidden="true"><span class="rail-label">FIELD NOTE / 01</span><div class="rail-track"><div class="rail-fill" style="height:0%"></div></div><span class="rail-dot" style="top:0%"></span></aside><div class="chapter-readout" aria-hidden="true"><span>Opening brief</span></div><section id="opening" class="slide hero-slide is-visible" data-slide="true"><div class="hero-copy reveal"><div class="section-kicker"><span></span> WEEK 2 · LEADERSHIP BOOK STUDY</div><h1><span>THE ANATOMY</span><em>OF INFLUENCE</em></h1><p class="hero-subtitle"><strong>Six leaders.</strong> Seven questions. One standard of service.</p><div class="keyword-row" aria-label="Central leadership lessons"><span>DUTY</span><span>SELFLESS SERVICE</span><span>RESPECT + PERSONAL COURAGE</span></div><blockquote><small>THE STANDARD</small>“Authority is earned in the work.”</blockquote></div><figure class="hero-portrait hero-constellation reveal delay-1"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/six-leader-constellation.png" data-asset="six-leader-constellation.png" alt="A cinematic ensemble of Michelle Obama, Helen Keller, Colin Powell, William McRaven, Booker T. Washington, and Saint John of the Cross"/><figcaption><small>SIX VOICES / ONE STANDARD</small><strong>THE LEADERSHIP<br/>CONSTELLATION</strong><span>TRUST · EXAMPLE · CLARITY · CARE</span></figcaption></figure><div class="voice-strip reveal delay-2" aria-label="The six leaders in the study"><div class="voice-strip-title"><small>SELECTED VOICES</small><strong>THE ARCHIVE</strong></div><button aria-label="Go to Michelle Obama"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/michelle-obama.jpg" data-asset="michelle-obama.jpg" alt=""/><span><small>01</small>Michelle Obama</span></button><button aria-label="Go to Helen Keller"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/helen-keller.jpg" data-asset="helen-keller.jpg" alt=""/><span><small>02</small>Helen Keller</span></button><button aria-label="Go to GEN Colin Powell"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/colin-powell.png" data-asset="colin-powell.png" alt=""/><span><small>03</small>GEN Colin Powell</span></button><button aria-label="Go to ADM William H. McRaven"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/william-mcraven.jpg" data-asset="william-mcraven.jpg" alt=""/><span><small>04</small>ADM William H. McRaven</span></button><button aria-label="Go to Booker T. Washington"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/booker-t-washington.jpg" data-asset="booker-washington.jpg" alt=""/><span><small>05</small>Booker T. Washington</span></button><button aria-label="Go to St. John of the Cross"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/saint-john-of-the-cross-reconstruction.png" data-asset="john-cross-reconstruction.png" alt=""/><span><small>06</small>St. John of the Cross</span></button></div><button class="scroll-cue" aria-label="Continue to the six voices slide"><span>SCROLL TO ENTER</span><i></i></button></section><section id="leaders" class="slide voices-slide" data-slide="true"><div class="section-heading reveal"><div class="section-number">QUESTION 01 / LEADERS CHOSEN + WHY</div><p class="eyebrow">SIX VOICES · THREE SHARED STYLES</p><h2>Different paths.<br/><em>Shared purpose.</em></h2><p>Each pair reveals a distinct route to influence: authenticity, disciplined action, or service to others.</p></div><div class="pair-grid reveal delay-1"><article><span>01</span><div class="pair-faces"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/michelle-obama.jpg" data-asset="michelle-obama.jpg" alt=""/><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/helen-keller.jpg" data-asset="helen-keller.jpg" alt=""/></div><small>OBAMA + KELLER</small><h3>AUTHENTICITY<br/>+ RESILIENCE</h3><p>Personal narrative · persistence · change without formal power</p></article><article><span>02</span><div class="pair-faces"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/colin-powell.png" data-asset="colin-powell.png" alt=""/><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/william-mcraven.jpg" data-asset="william-mcraven.jpg" alt=""/></div><small>POWELL + McRAVEN</small><h3>STRUCTURE<br/>+ DISCIPLINE</h3><p>Clear rules · daily standards · practical development</p></article><article><span>03</span><div class="pair-faces"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/booker-t-washington.jpg" data-asset="booker-washington.jpg" alt=""/><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/saint-john-of-the-cross-reconstruction.png" data-asset="john-cross-reconstruction.png" alt=""/></div><small>WASHINGTON + JOHN</small><h3>SERVICE<br/>+ EMPOWERMENT</h3><p>Selfless devotion · growth · elevated cause</p></article></div><div class="slide-footer"><span>02 / 15</span><small>QUESTION 01 · LEADERS CHOSEN</small><button aria-label="Continue from QUESTION 01 · LEADERS CHOSEN">CONTINUE <i>↓</i></button></div></section><section id="michelle-obama" class="slide leader-slide leader-michelle-obama" data-slide="true"><div class="leader-copy reveal"><div class="section-number">QUESTION 01 / LEADER 01</div><p class="eyebrow">AUTHENTIC VOICE</p><h2>Michelle Obama</h2><p class="leader-style">Authentic leadership</p><div class="keyword-row"><span>Vulnerability</span><span>Transparency</span><span>Consistency</span></div><blockquote>She remained true to her core identity.</blockquote><div class="evidence-list"><span><b>01</b>Shared public struggles</span><span><b>02</b>Built trust through honesty</span><span><b>03</b>Kept values under pressure</span></div><p class="bridge-line"><small>SHARED CODE</small>Authenticity made her influence believable.</p></div><figure class="leader-portrait reveal delay-1"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="archive-label">ARCHIVE SUBJECT / 01</span><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/michelle-obama.jpg" data-asset="michelle-obama.jpg" alt="Official White House portrait of Michelle Obama"/><figcaption><small>VOICE 01</small><strong>Michelle Obama</strong><span>Vulnerability · Transparency · Consistency</span></figcaption></figure><div class="slide-footer"><span>03 / 15</span><small>MICHELLE OBAMA</small><button aria-label="Continue from MICHELLE OBAMA">CONTINUE <i>↓</i></button></div></section><section id="helen-keller" class="slide leader-slide leader-helen-keller" data-slide="true"><div class="leader-copy reveal"><div class="section-number">QUESTION 01 / LEADER 02</div><p class="eyebrow">ADVOCATE / AUTHOR</p><h2>Helen Keller</h2><p class="leader-style">Transformational leadership</p><div class="keyword-row"><span>Persistence</span><span>Advocacy</span><span>Possibility</span></div><blockquote>She changed what society believed was possible.</blockquote><div class="evidence-list"><span><b>01</b>Broke communication barriers</span><span><b>02</b>Became author + advocate</span><span><b>03</b>Reframed disability</span></div><p class="bridge-line"><small>SHARED CODE</small>Resilience transformed limitation into public influence.</p></div><figure class="leader-portrait reveal delay-1"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="archive-label">ARCHIVE SUBJECT / 02</span><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/helen-keller.jpg" data-asset="helen-keller.jpg" alt="1904 portrait of Helen Keller"/><figcaption><small>VOICE 02</small><strong>Helen Keller</strong><span>Persistence · Advocacy · Possibility</span></figcaption></figure><div class="slide-footer"><span>04 / 15</span><small>HELEN KELLER</small><button aria-label="Continue from HELEN KELLER">CONTINUE <i>↓</i></button></div></section><section id="colin-powell" class="slide leader-slide leader-colin-powell" data-slide="true"><div class="leader-copy reveal"><div class="section-number">QUESTION 01 / LEADER 03</div><p class="eyebrow">SOLDIER / STATESMAN</p><h2>GEN Colin Powell</h2><p class="leader-style">Servant leadership</p><div class="keyword-row"><span>Human dignity</span><span>People first</span><span>Shared credit</span></div><blockquote>Leadership begins by taking care of your people.</blockquote><div class="evidence-list"><span><b>01</b>Check small things</span><span><b>02</b>Share the credit</span><span><b>03</b>Build soldier resilience</span></div><p class="bridge-line"><small>SHARED CODE</small>Service earned trust before authority was exercised.</p></div><figure class="leader-portrait reveal delay-1"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="archive-label">ARCHIVE SUBJECT / 03</span><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/colin-powell.png" data-asset="colin-powell.png" alt="Official portrait of General Colin Powell"/><figcaption><small>VOICE 03</small><strong>GEN Colin Powell</strong><span>Human dignity · People first · Shared credit</span></figcaption></figure><div class="slide-footer"><span>05 / 15</span><small>GEN COLIN POWELL</small><button aria-label="Continue from GEN COLIN POWELL">CONTINUE <i>↓</i></button></div></section><section id="william-mcraven" class="slide leader-slide leader-william-mcraven" data-slide="true"><div class="leader-copy reveal"><div class="section-number">QUESTION 01 / LEADER 04</div><p class="eyebrow">SPECIAL OPERATIONS</p><h2>ADM William H. McRaven</h2><p class="leader-style">Transformational leadership</p><div class="keyword-row"><span>Clear vision</span><span>Discipline</span><span>Action</span></div><blockquote>Simple daily actions can build collective discipline.</blockquote><div class="evidence-list"><span><b>01</b>Make your bed</span><span><b>02</b>Endure the setback</span><span><b>03</b>Lead by example</span></div><p class="bridge-line"><small>SHARED CODE</small>Actionable standards turned vision into capability.</p></div><figure class="leader-portrait reveal delay-1"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="archive-label">ARCHIVE SUBJECT / 04</span><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/william-mcraven.jpg" data-asset="william-mcraven.jpg" alt="Official U.S. Navy portrait of Admiral William H. McRaven"/><figcaption><small>VOICE 04</small><strong>ADM William H. McRaven</strong><span>Clear vision · Discipline · Action</span></figcaption></figure><div class="slide-footer"><span>06 / 15</span><small>ADM WILLIAM H. MCRAVEN</small><button aria-label="Continue from ADM WILLIAM H. MCRAVEN">CONTINUE <i>↓</i></button></div></section><section id="booker-washington" class="slide leader-slide leader-booker-washington" data-slide="true"><div class="leader-copy reveal"><div class="section-number">QUESTION 01 / LEADER 05</div><p class="eyebrow">EDUCATOR / BUILDER</p><h2>Booker T. Washington</h2><p class="leader-style">Transformational leadership</p><div class="keyword-row"><span>Shared labor</span><span>Education</span><span>Self-reliance</span></div><blockquote>He built a legacy from the ground up.</blockquote><div class="evidence-list"><span><b>01</b>Mobilized future students</span><span><b>02</b>Built Tuskegee together</span><span><b>03</b>Joined vocation + education</span></div><p class="bridge-line"><small>SHARED CODE</small>Shared work created ownership, dignity, and opportunity.</p></div><figure class="leader-portrait reveal delay-1"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="archive-label">ARCHIVE SUBJECT / 05</span><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/booker-t-washington.jpg" data-asset="booker-washington.jpg" alt="Historic portrait of Booker T. Washington"/><figcaption><small>VOICE 05</small><strong>Booker T. Washington</strong><span>Shared labor · Education · Self-reliance</span></figcaption></figure><div class="slide-footer"><span>07 / 15</span><small>BOOKER T. WASHINGTON</small><button aria-label="Continue from BOOKER T. WASHINGTON">CONTINUE <i>↓</i></button></div></section><section id="john-cross" class="slide leader-slide leader-john-cross" data-slide="true"><div class="leader-copy reveal"><div class="section-number">QUESTION 01 / LEADER 06</div><p class="eyebrow">MYSTIC / REFORMER</p><h2>St. John of the Cross</h2><p class="leader-style">Transformational + servant</p><div class="keyword-row"><span>Reform</span><span>Self-denial</span><span>Spiritual growth</span></div><blockquote>He reformed his order through service and example.</blockquote><div class="evidence-list"><span><b>01</b>Put preference aside</span><span><b>02</b>Modeled disciplined reform</span><span><b>03</b>Wrote a map for growth</span></div><p class="bridge-line"><small>SHARED CODE</small>An elevated cause mattered more than personal comfort.</p></div><figure class="leader-portrait reveal delay-1"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="archive-label">HISTORICAL RECONSTRUCTION / 06</span><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/saint-john-of-the-cross-reconstruction.png" data-asset="john-cross-reconstruction.png" alt="Historically informed realistic reconstruction of St. John of the Cross"/><figcaption><small>VOICE 06</small><strong>St. John of the Cross</strong><span>Reform · Self-denial · Spiritual growth</span></figcaption></figure><div class="slide-footer"><span>08 / 15</span><small>ST. JOHN OF THE CROSS</small><button aria-label="Continue from ST. JOHN OF THE CROSS">CONTINUE <i>↓</i></button></div></section><section id="influence" class="slide influence-slide" data-slide="true"><div class="section-heading reveal"><div class="section-number">QUESTION 02 / LEADERSHIP + INFLUENCE</div><p class="eyebrow">INFLUENCE IS NOT RANK ALONE</p><h2>Earn the<br/><em>right to lead.</em></h2><p>The strongest influence came from four behaviors repeated across all six books.</p></div><div class="influence-grid reveal delay-1" aria-label="Four sources of leadership influence"><article><span>01</span><small>EARN</small><h3>TRUST</h3><p>Integrity makes the message credible.</p></article><article><span>02</span><small>MODEL</small><h3>EXAMPLE</h3><p>Followers watch what leaders carry.</p></article><article><span>03</span><small>COMMUNICATE</small><h3>CLARITY</h3><p>A clear message turns purpose into action.</p></article><article><span>04</span><small>SHOW</small><h3>CONCERN</h3><p>People follow leaders who genuinely care.</p></article></div><p class="influence-note reveal delay-2">Authority may assign compliance. <strong>Trust inspires commitment.</strong></p><div class="slide-footer"><span>09 / 15</span><small>QUESTION 02 · INFLUENCE</small><button aria-label="Continue from QUESTION 02 · INFLUENCE">CONTINUE <i>↓</i></button></div></section><section id="conflict" class="slide conflict-slide" data-slide="true"><div class="section-heading reveal"><div class="section-number">QUESTION 03 / CONFLICT MANAGEMENT</div><p class="eyebrow">STRUCTURED + CREATIVE THINKING</p><h2>Strip away<br/><em>the noise.</em></h2><p>Strong leaders diagnosed the real problem before choosing the response.</p></div><div class="decision-orbit reveal delay-1" aria-label="Three approaches to conflict management"><div class="decision-core"><small>CONFLICT</small><strong>CLARITY</strong></div><article class="decision-a"><span>01</span><h3>CLARIFY</h3><p>Powell + McRaven</p><small>Noise · assumptions · bias</small></article><article class="decision-b"><span>02</span><h3>CONNECT</h3><p>Michelle Obama</p><small>Parts · system · consequence</small></article><article class="decision-c"><span>03</span><h3>CREATE</h3><p>Keller + Washington</p><small>Constraint · invention · new path</small></article></div><div class="slide-footer"><span>10 / 15</span><small>QUESTION 03 · CONFLICT</small><button aria-label="Continue from QUESTION 03 · CONFLICT">CONTINUE <i>↓</i></button></div></section><section id="lessons" class="slide lessons-slide" data-slide="true"><div class="section-heading reveal"><div class="section-number">QUESTION 04 / THREE SEMINAR LESSONS</div><p class="eyebrow">MOST RELEVANT TO THE ARMY CIVILIAN CORPS</p><h2>Three lessons.<br/><em>One behavior.</em></h2><p>Authentic modeling: credibility grows when leaders physically share the burden and consistently lead by example.</p></div><div class="lesson-stack reveal delay-1"><article><strong>01</strong><div><small>POWELL</small><h3>DUTY</h3><p>Check small things. No job is beneath the leader.</p></div></article><article><strong>02</strong><div><small>JOHN + WASHINGTON</small><h3>SELFLESS SERVICE</h3><p>Protect the people. They rally to the cause.</p></div></article><article><strong>03</strong><div><small>McRAVEN · WASHINGTON · OBAMA · KELLER</small><h3>RESPECT + PERSONAL COURAGE</h3><p>Speak to lived experience, values, and inherent worth.</p></div></article></div><div class="slide-footer"><span>11 / 15</span><small>QUESTION 04 · THREE LESSONS</small><button aria-label="Continue from QUESTION 04 · THREE LESSONS">CONTINUE <i>↓</i></button></div></section><section id="alignment" class="slide alignment-slide" data-slide="true"><div class="section-heading reveal"><div class="section-number">QUESTION 05 / LINKAGES</div><p class="eyebrow">FULL RANGE MODEL · LRM · ARMY VALUES</p><h2>From principle<br/><em>to doctrine.</em></h2><p>The same behaviors appear through three Army leadership lenses.</p></div><div class="alignment-map reveal delay-1"><article><span>01</span><small>FULL RANGE MODEL</small><h3>IS + IM</h3><p>Powell · McRaven · Obama: Intellectual Stimulation<br/>Washington · Keller: IS + Inspirational Motivation</p></article><article><span>02</span><small>LEADERSHIP REQUIREMENTS</small><h3>ATTRIBUTES + COMPETENCIES</h3><p>Intellect<br/>Presence<br/>Leads</p></article><article><span>03</span><small>ARMY VALUES</small><h3>DUTY + COURAGE + SERVICE</h3><p>Duty<br/>Personal Courage<br/>Selfless Service</p></article><div class="alignment-core"><small>THE COMMON MECHANISM</small><strong>AUTHENTIC MODELING</strong></div></div><div class="slide-footer"><span>12 / 15</span><small>QUESTION 05 · MODEL LINKAGES</small><button aria-label="Continue from QUESTION 05 · MODEL LINKAGES">CONTINUE <i>↓</i></button></div></section><section id="team" class="slide team-slide" data-slide="true"><div class="team-image reveal"><img src="https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/booker-t-washington.jpg" data-asset="booker-washington.jpg" alt="Booker T. Washington"/><span>QUESTION 06 / BUILDER</span></div><div class="team-copy reveal delay-1"><div class="section-number">QUESTION 06 / TEAM BUILDING</div><p class="eyebrow">WASHINGTON + POWELL</p><h2>Shared work.<br/><em>Shared ownership.</em></h2><p class="lead-line">Tuskegee students did not simply join the institution, they helped build it. Powell reinforced cohesion through care, credit, example, and trust.</p><div class="signal-grid"><span><b>01</b>PURPOSE</span><span><b>02</b>TRUST</span><span><b>03</b>COMMUNICATION</span><span><b>04</b>COOPERATION</span><span><b>05</b>ACCOUNTABILITY</span><span><b>06</b>STRENGTHS</span></div><blockquote>“Shared work turns participation into ownership.”</blockquote></div><div class="slide-footer"><span>13 / 15</span><small>QUESTION 06 · TEAM BUILDING</small><button aria-label="Continue from QUESTION 06 · TEAM BUILDING">CONTINUE <i>↓</i></button></div></section><section id="develop" class="slide develop-slide" data-slide="true"><div class="section-heading reveal"><div class="section-number">QUESTION 07 / DEVELOPING OTHERS</div><p class="eyebrow">THOROUGHNESS · SELFLESSNESS · EXAMPLE</p><h2>Difficulty is<br/><em>the training ground.</em></h2></div><div class="development-grid reveal delay-1"><article><strong>01</strong><small>ADVERSITY</small><h3>CRUCIBLE</h3><p>Obstacle → resilience</p><span>John + Keller · McRaven + Obama</span></article><article><strong>02</strong><small>ROUTINE</small><h3>DISCIPLINE</h3><p>Small task → character</p><span>Washington + McRaven · Powell + John</span></article><article><strong>03</strong><small>SHARED HARDSHIP</small><h3>EMPATHY</h3><p>Experience → trust</p><span>Keller + Washington · Powell + McRaven</span></article><article><strong>04</strong><small>MENTORSHIP</small><h3>EDUCATION</h3><p>Tools → autonomy</p><span>Obama + Washington · John + Powell</span></article></div><p class="development-note reveal delay-2">Do not remove every obstacle. <strong>Teach people to grow through it and eventually lead without you.</strong></p><div class="slide-footer"><span>14 / 15</span><small>QUESTION 07 · DEVELOPING OTHERS</small><button aria-label="Continue from QUESTION 07 · DEVELOPING OTHERS">CONTINUE <i>↓</i></button></div></section><section class="slide closing-slide" data-slide="true"><div class="closing-orbits" aria-hidden="true"><i></i><i></i><i></i></div><div class="closing-copy reveal"><div class="section-number">15 / FINAL STANDARD</div><p class="eyebrow">THE TRACE A LEADER LEAVES IN OTHERS</p><h2>AUTHORITY IS<br/><em>EARNED IN THE WORK.</em></h2><div class="closing-code"><span>DUTY</span><span>SERVICE</span><span>RESPECT</span><span>COURAGE</span></div><p>Share the burden. Model the standard. Build the next leader.</p><button class="replay-button">REPLAY THE BRIEF <i>↗</i></button></div><footer class="source-footer reveal delay-2"><span>IMAGE SOURCES + HISTORICAL REFERENCES</span><div><a href="https://commons.wikimedia.org/wiki/File:Michelle_Obama_official_portrait.jpg" target="_blank" rel="noreferrer">Michelle Obama</a><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Helen_Keller,_1904._(22645324758).jpg" target="_blank" rel="noreferrer">Helen Keller</a><a href="https://commons.wikimedia.org/wiki/File:Colin_powell_(official_portrait).png" target="_blank" rel="noreferrer">Colin Powell</a><a href="https://commons.wikimedia.org/wiki/File:William_H_McRaven.JPG" target="_blank" rel="noreferrer">William H. McRaven</a><a href="https://commons.wikimedia.org/wiki/File:Booker_T_Washington_portrait.jpg" target="_blank" rel="noreferrer">Booker T. Washington</a><a href="https://commons.wikimedia.org/wiki/File:JuanCruzretrat.jpg" target="_blank" rel="noreferrer">St. John reference portrait</a></div></footer></section></main>
-<script>
-(() => {
-  const ASSETS = {"six-leader-constellation.png":"https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/six-leader-constellation.png","michelle-obama.jpg":"https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/michelle-obama.jpg","helen-keller.jpg":"https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/helen-keller.jpg","colin-powell.png":"https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/colin-powell.png","william-mcraven.jpg":"https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/william-mcraven.jpg","booker-washington.jpg":"https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/booker-t-washington.jpg","john-cross-reconstruction.png":"https://raw.githubusercontent.com/alghazaliabdullah3-debug/leadershipbook/refs/heads/main/saint-john-of-the-cross-reconstruction.png"};
-  document.querySelectorAll('img[data-asset]').forEach((image) => {
-    image.src = ASSETS[image.dataset.asset];
-  });
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  const labels = ["Opening brief","Q1 · Leaders chosen","Michelle Obama","Helen Keller","GEN Colin Powell","ADM William H. McRaven","Booker T. Washington","St. John of the Cross","Q2 · Leadership + influence","Q3 · Conflict management","Q4 · Three seminar lessons","Q5 · Model linkages","Q6 · Team building","Q7 · Developing others","Final standard"];
-  const slides = Array.from(document.querySelectorAll('[data-slide]'));
-  const progressFill = document.querySelector('.rail-fill');
-  const progressDot = document.querySelector('.rail-dot');
-  const railLabel = document.querySelector('.rail-label');
-  const readout = document.querySelector('.chapter-readout span');
-  const count = document.querySelector('.hud-count strong');
-  const menu = document.querySelector('.hud-nav');
-  const menuToggle = document.querySelector('.menu-toggle');
-  let activeSlide = 0;
+  <header class="topbar">
+    <div class="brand">Learning Group 2</div>
+    <div class="chapter" id="chapterLabel" aria-live="polite">Team Measures</div>
+    <div class="top-actions">
+      <button class="control" id="printButton" type="button" aria-label="Print or save this presentation as a PDF">
+        <span aria-hidden="true">↗</span><span class="control__label">Export</span>
+      </button>
+      <button class="control" id="fullscreenButton" type="button" aria-label="Enter fullscreen presentation mode">
+        <span aria-hidden="true">⛶</span><span class="control__label">Present</span>
+      </button>
+    </div>
+  </header>
 
-  const jumpTo = (index) => {
-    slides[Math.min(Math.max(index, 0), slides.length - 1)]?.scrollIntoView({ behavior: 'smooth' });
-    menu?.classList.remove('is-open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-  };
+  <nav class="rail" aria-label="Presentation sections">
+    <a href="#opening" class="active" data-label="Opening"><span class="screen-reader">Opening</span></a>
+    <a href="#measure-3" data-label="Measure 03"><span class="screen-reader">Measure 3</span></a>
+    <a href="#measure-5" data-label="Measure 05"><span class="screen-reader">Measure 5</span></a>
+    <a href="#measure-10" data-label="Measure 10"><span class="screen-reader">Measure 10</span></a>
+    <a href="#measure-11" data-label="Measure 11"><span class="screen-reader">Measure 11</span></a>
+    <a href="#summary" data-label="The Readout"><span class="screen-reader">Summary</span></a>
+  </nav>
 
-  const setActive = (index) => {
-    activeSlide = index;
-    const progress = (index / Math.max(slides.length - 1, 1)) * 100;
-    if (progressFill) progressFill.style.height = progress + '%';
-    if (progressDot) progressDot.style.top = progress + '%';
-    if (railLabel) railLabel.textContent = 'FIELD NOTE / ' + String(index + 1).padStart(2, '0');
-    if (readout) readout.textContent = labels[index] || '';
-    if (count) count.textContent = String(index + 1).padStart(2, '0');
-  };
+  <main>
+    <section class="slide hero is-visible" id="opening" data-chapter="Team Measures">
+      <div class="hero__header reveal">
+        <div class="slide__eyebrow">Assessment · 1 low to 5 high</div>
+        <div class="status">3 strengths to sustain</div>
+      </div>
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const index = slides.indexOf(entry.target);
-      if (index >= 0) setActive(index);
-      entry.target.classList.add('is-visible');
-    });
-  }, { threshold: 0.56 });
-  slides.forEach((slide) => observer.observe(slide));
+      <div class="hero__main">
+        <h1 class="reveal" style="--delay: 90ms">Team <span>in</span> motion.</h1>
+        <div class="hero__aside reveal" style="--delay: 180ms">
+          <div class="slide__eyebrow">Measures of effectiveness</div>
+          <p>Four signals show a team built on trust, adaptability, and cross-boundary action. One clear opportunity remains: sharpen how we communicate.</p>
+          <div class="average">
+            <strong>4.25</strong>
+            <span>Average<br>team score</span>
+          </div>
+        </div>
+      </div>
 
-  document.querySelector('.brand-mark')?.addEventListener('click', () => jumpTo(0));
-  [0, 1, 8, 13].forEach((target, index) => {
-    document.querySelectorAll('.hud-nav button')[index]?.addEventListener('click', () => jumpTo(target));
-  });
-  document.querySelectorAll('.voice-strip button').forEach((button, index) => {
-    button.addEventListener('click', () => jumpTo(index + 2));
-  });
-  document.querySelector('.scroll-cue')?.addEventListener('click', () => jumpTo(1));
-  document.querySelectorAll('.slide-footer button').forEach((button, index) => {
-    button.addEventListener('click', () => jumpTo(index + 2));
-  });
-  document.querySelector('.replay-button')?.addEventListener('click', () => jumpTo(0));
+      <div class="hero__footer reveal" style="--delay: 270ms">
+        <div class="legend" aria-label="Color key">
+          <span class="legend__item" style="--key: var(--sustain)"><i aria-hidden="true"></i>Sustain · Strength</span>
+          <span class="legend__item" style="--key: var(--improve)"><i aria-hidden="true"></i>Improve · Opportunity</span>
+        </div>
+        <div class="scroll-cue"><span>Scroll to explore</span><i aria-hidden="true"></i></div>
+      </div>
+    </section>
 
-  menuToggle?.addEventListener('click', () => {
-    const open = menu?.classList.toggle('is-open') ?? false;
-    menuToggle.setAttribute('aria-expanded', String(open));
-  });
+    <section class="slide measure slide--sustain" id="measure-3" data-chapter="Measure 03 · Sustain">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Sustain</div>
+      </div>
 
-  window.addEventListener('keydown', (event) => {
-    if (event.target?.matches?.('input, textarea, select, button, a')) return;
-    let next = activeSlide;
-    if (['ArrowDown', 'PageDown', ' '].includes(event.key)) next += 1;
-    else if (['ArrowUp', 'PageUp'].includes(event.key)) next -= 1;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = slides.length - 1;
-    else return;
-    event.preventDefault();
-    jumpTo(next);
-  });
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">03</span>
+          <h2 class="reveal" style="--delay: 120ms">Make decisions and act <em>across boundaries,</em> even amid uncertainty.</h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 1" aria-label="Leadership Requirements Model attribute: Intellect">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Intellect</b>
+                <span class="lrm-detail">Judgment, interpersonal tact, mental agility</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  setActive(0);
-})();</script>
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">4</span>
+            <span class="score__meta"><strong>Strong signal</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 4 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The sustain move</span>
+            <p>Keep encouraging team members to think outside the box, anticipate how others may think, act, and feel, and provide truthful feedback and support for innovative ideas.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Think outside the box</span><span>Anticipate others</span><span>Truthful feedback</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide measure slide--improve" id="measure-5" data-chapter="Measure 05 · Improve">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Improve</div>
+      </div>
+
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">05</span>
+          <h2 class="reveal" style="--delay: 120ms">Share work freely. Not everything needs to go <em>through the boss.</em></h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 1" aria-label="Leadership Requirements Model competency: Leads">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Leads</b>
+                <span class="lrm-detail">Communicates</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">3</span>
+            <span class="score__meta"><strong>Focus area</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 3 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The improvement move</span>
+            <p>Use clearer communication within the team to manage our release time for completing group assignments.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Clearer communication</span><span>Manage release time</span><span>Complete assignments</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide measure slide--sustain" id="measure-10" data-chapter="Measure 10 · Sustain">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Sustain</div>
+      </div>
+
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">10</span>
+          <h2 class="reveal" style="--delay: 120ms">Feel safe sharing ideas and collaborating. <em>Sharing, sharing, sharing.</em></h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 2" aria-label="Leadership Requirements Model competencies: Leads and Develop">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Leads</b>
+                <span class="lrm-detail">Builds trust</span>
+              </div>
+              <div class="competency">
+                <b>Develop</b>
+                <span class="lrm-detail">Creates a positive environment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">5</span>
+            <span class="score__meta"><strong>Standout strength</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 5 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The sustain move</span>
+            <p>Keep building trust by communicating openly, listening actively, and following through on assigned responsibilities. Maintain the established guidelines that created an environment of trust and sharing, and share experiences or insight when teammates face workplace challenges.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Communicate openly</span><span>Listen actively</span><span>Follow through</span><span>Share insight</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide measure slide--sustain" id="measure-11" data-chapter="Measure 11 · Sustain">
+      <div class="measure__header reveal">
+        <div class="slide__eyebrow">Team measure of effectiveness</div>
+        <div class="status">Sustain</div>
+      </div>
+
+      <div class="measure__body">
+        <div>
+          <span class="measure__number reveal" style="--delay: 60ms">11</span>
+          <h2 class="reveal" style="--delay: 120ms">Spot collaboration barriers early, then find <em>effective workarounds.</em></h2>
+          <div class="competencies reveal" style="--delay: 210ms; --lrm-columns: 2" aria-label="Leadership Requirements Model attribute and competency: Intellect and Achieve">
+            <div class="lrm-heading"><span>Leadership Requirements Model</span><small>LRM</small></div>
+            <div class="lrm-grid">
+              <div class="competency">
+                <b>Intellect</b>
+                <span class="lrm-detail">Mental agility</span>
+              </div>
+              <div class="competency">
+                <b>Achieve</b>
+                <span class="lrm-detail">Gets results, executes, adapts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-panel reveal" style="--delay: 180ms" aria-label="Score and strategy">
+          <div class="score">
+            <span class="score__value">5</span>
+            <span class="score__meta"><strong>Standout strength</strong><span>Assessment out of 5</span></span>
+            <div class="score__track" aria-label="Score: 5 out of 5">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+          </div>
+          <div class="strategy">
+            <span class="strategy__label">The sustain move</span>
+            <p>Continue using our MS Teams group chat every day so all teammates stay well informed. Email each other documents, and keep the SharePoint available so teammates on different networks can access materials.</p>
+            <div class="strategy__beats" aria-label="Key actions">
+              <span>Teams every day</span><span>Email documents</span><span>SharePoint access</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide summary" id="summary" data-chapter="The Readout">
+      <div class="summary__top reveal">
+        <div class="slide__eyebrow">The readout</div>
+        <div class="status">Forward</div>
+      </div>
+
+      <div class="summary__main">
+        <h2 class="reveal" style="--delay: 80ms">Strong team. <em>Clear</em> next move.</h2>
+        <div class="summary__grid reveal" style="--delay: 170ms" aria-label="Summary of all measures">
+          <a class="summary-card summary-card--sustain" href="#measure-3">
+            <span class="summary-card__top"><span>03 · Sustain</span><span>4/5</span></span>
+            <strong>Act across boundaries</strong>
+            <small>Judgment, tact, and mental agility under uncertainty.</small>
+          </a>
+          <a class="summary-card summary-card--improve" href="#measure-5">
+            <span class="summary-card__top"><span>05 · Improve</span><span>3/5</span></span>
+            <strong>Clarify communication</strong>
+            <small>Build a rhythm that turns limited time into progress.</small>
+          </a>
+          <a class="summary-card summary-card--sustain" href="#measure-10">
+            <span class="summary-card__top"><span>10 · Sustain</span><span>5/5</span></span>
+            <strong>Protect the trust loop</strong>
+            <small>Open communication, active listening, and follow-through.</small>
+          </a>
+          <a class="summary-card summary-card--sustain" href="#measure-11">
+            <span class="summary-card__top"><span>11 · Sustain</span><span>5/5</span></span>
+            <strong>Keep barriers moving</strong>
+            <small>Daily connection and shared access enable adaptation.</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="summary__footer reveal" style="--delay: 260ms">
+        <span class="metric-pair metric-pair--sustain"><b>75%</b> sustain</span>
+        <span class="metric-pair metric-pair--improve"><b>25%</b> improve</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const dots = [...document.querySelectorAll(".rail a")];
+      const root = document.documentElement;
+      const chapterLabel = document.getElementById("chapterLabel");
+      const progressBar = document.getElementById("progressBar");
+      const fullscreenButton = document.getElementById("fullscreenButton");
+      const printButton = document.getElementById("printButton");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let activeIndex = 0;
+      let ticking = false;
+      let motionEnabled = false;
+
+      const setActive = (index) => {
+        activeIndex = index;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+        chapterLabel.textContent = slides[index].dataset.chapter || "Team Measures";
+
+        const activeSlide = slides[index];
+        const ambientColor = activeSlide.classList.contains("slide--improve")
+          ? "rgba(255, 226, 47, .115)"
+          : activeSlide.id === "summary"
+            ? "rgba(244, 241, 232, .075)"
+            : "rgba(156, 228, 90, .095)";
+
+        if (motionEnabled) {
+          window.gsap.to(root, {
+            "--ambient-color": ambientColor,
+            duration: .85,
+            ease: "power2.out",
+            overwrite: "auto"
+          });
+
+          const activeDot = dots[index];
+          window.gsap.fromTo(activeDot,
+            { scale: 1.95 },
+            { scale: 1.55, duration: .55, ease: "back.out(2)", clearProps: "transform" }
+          );
+        } else {
+          root.style.setProperty("--ambient-color", ambientColor);
+        }
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            const index = slides.indexOf(entry.target);
+            if (entry.intersectionRatio >= 0.55) setActive(index);
+          }
+        });
+      }, { threshold: [0.18, 0.55, 0.82] });
+
+      slides.forEach((slide) => observer.observe(slide));
+
+      const updateProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+        progressBar.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
+        ticking = false;
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(updateProgress);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener("pointermove", (event) => {
+        root.style.setProperty("--mx", `${event.clientX}px`);
+        root.style.setProperty("--my", `${event.clientY}px`);
+      }, { passive: true });
+
+      window.addEventListener("keydown", (event) => {
+        const nextKeys = ["ArrowDown", "PageDown"];
+        const prevKeys = ["ArrowUp", "PageUp"];
+        const isSpace = event.code === "Space" && !event.shiftKey;
+        const isShiftSpace = event.code === "Space" && event.shiftKey;
+        let target = null;
+
+        if (nextKeys.includes(event.key) || isSpace) target = Math.min(slides.length - 1, activeIndex + 1);
+        if (prevKeys.includes(event.key) || isShiftSpace) target = Math.max(0, activeIndex - 1);
+        if (event.key === "Home") target = 0;
+        if (event.key === "End") target = slides.length - 1;
+
+        if (target !== null) {
+          event.preventDefault();
+          slides[target].scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      fullscreenButton.addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+            fullscreenButton.setAttribute("aria-label", "Exit fullscreen presentation mode");
+          } else {
+            await document.exitFullscreen();
+            fullscreenButton.setAttribute("aria-label", "Enter fullscreen presentation mode");
+          }
+        } catch (_) {
+          // Fullscreen can be restricted by some embedded viewers; the presentation remains usable.
+        }
+      });
+
+      printButton.addEventListener("click", () => window.print());
+
+      const initMotion = () => {
+        if (reducedMotion || !window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+
+        const { gsap, ScrollTrigger, SplitText } = window;
+        gsap.registerPlugin(ScrollTrigger, SplitText);
+        motionEnabled = true;
+        root.classList.add("gsap-ready");
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        document.querySelectorAll(".hero h1, .measure h2, .summary h2").forEach((headline) => {
+          SplitText.create(headline, {
+            type: "lines",
+            mask: "lines",
+            autoSplit: true,
+            aria: "auto",
+            onSplit(self) {
+              return gsap.from(self.lines, {
+                yPercent: 118,
+                rotationX: -9,
+                transformOrigin: "50% 100%",
+                opacity: 0,
+                duration: 1.08,
+                stagger: .09,
+                ease: "power4.out",
+                scrollTrigger: {
+                  trigger: headline,
+                  start: "top 84%",
+                  toggleActions: "play none none reverse"
+                }
+              });
+            }
+          });
+        });
+
+        slides.forEach((slide) => {
+          const supportingElements = [...slide.querySelectorAll(".reveal")]
+            .filter((element) => !element.matches("h1, h2"));
+
+          gsap.from(supportingElements, {
+            y: 38,
+            opacity: 0,
+            duration: .9,
+            stagger: .085,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: slide,
+              start: "top 78%",
+              toggleActions: "play none none reverse"
+            }
+          });
+
+          gsap.fromTo(slide,
+            { "--orb-y": "-6vh", "--orb-rotate": "-2.5deg" },
+            {
+              "--orb-y": "6vh",
+              "--orb-rotate": "2.5deg",
+              ease: "none",
+              scrollTrigger: {
+                trigger: slide,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.1
+              }
+            }
+          );
+
+          if (!slide.classList.contains("measure")) return;
+
+          const scoreElement = slide.querySelector(".score__value");
+          const targetScore = Number(scoreElement.textContent);
+          const counter = { value: 0 };
+          const lrmPanel = slide.querySelector(".competencies");
+          const scoreBars = slide.querySelectorAll(".score__track i");
+          const strategyPills = slide.querySelectorAll(".strategy__beats span");
+          const lrmItems = slide.querySelectorAll(".competency");
+
+          const detailTimeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: slide,
+              start: "top 68%",
+              toggleActions: "play none none none"
+            }
+          });
+
+          detailTimeline
+            .to(counter, {
+              value: targetScore,
+              duration: 1.15,
+              ease: "power3.out",
+              snap: { value: 1 },
+              onUpdate: () => {
+                scoreElement.textContent = Math.round(counter.value);
+              }
+            }, 0)
+            .from(scoreBars, {
+              scaleX: 0,
+              transformOrigin: "left",
+              duration: .62,
+              stagger: .09,
+              ease: "power3.out"
+            }, .08)
+            .fromTo(lrmPanel,
+              { "--lrm-sweep": 0 },
+              { "--lrm-sweep": 1, duration: .9, ease: "power3.inOut" },
+              .12
+            )
+            .from(lrmItems, {
+              x: -18,
+              opacity: 0,
+              duration: .7,
+              stagger: .12,
+              ease: "power3.out"
+            }, .24)
+            .from(strategyPills, {
+              y: 18,
+              scale: .72,
+              opacity: 0,
+              duration: .62,
+              stagger: .09,
+              ease: "back.out(1.8)"
+            }, .5);
+        });
+
+        const summaryCards = document.querySelectorAll(".summary-card");
+        gsap.from(summaryCards, {
+          y: 26,
+          scale: .96,
+          opacity: 0,
+          duration: .78,
+          stagger: .09,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#summary",
+            start: "top 72%",
+            toggleActions: "play none none reverse"
+          }
+        });
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      };
+
+      initMotion();
+      updateProgress();
+      setActive(0);
+    })();
+  </script>
 </body>
 </html>
