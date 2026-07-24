@@ -1225,9 +1225,6 @@
     <div class="brand">Learning Group 2</div>
     <div class="chapter" id="chapterLabel" aria-live="polite">Team Measures</div>
     <div class="top-actions">
-      <button class="control" id="printButton" type="button" aria-label="Print or save this presentation as a PDF">
-        <span aria-hidden="true">↗</span><span class="control__label">Export</span>
-      </button>
       <button class="control" id="fullscreenButton" type="button" aria-label="Enter fullscreen presentation mode">
         <span aria-hidden="true">⛶</span><span class="control__label">Present</span>
       </button>
@@ -1489,7 +1486,6 @@
       const chapterLabel = document.getElementById("chapterLabel");
       const progressBar = document.getElementById("progressBar");
       const fullscreenButton = document.getElementById("fullscreenButton");
-      const printButton = document.getElementById("printButton");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let activeIndex = 0;
       let ticking = false;
@@ -1587,8 +1583,6 @@
           // Fullscreen can be restricted by some embedded viewers; the presentation remains usable.
         }
       });
-
-      printButton.addEventListener("click", () => window.print());
 
       const initMotion = () => {
         if (reducedMotion || !window.gsap || !window.ScrollTrigger || !window.SplitText) return;
